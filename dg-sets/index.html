@@ -289,7 +289,7 @@
           const abs = Math.abs(norm);
           const visible = abs <= 90;
           const depth = Math.max(0, Math.cos(norm * Math.PI / 180));
-          card.style.transform = `translateX(-50%) rotateY(${angle}deg) translateZ(${r}px)`;
+          card.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${r}px)`;
           card.style.zIndex = String(100 - Math.round(abs));
           card.style.opacity = visible ? String(0.5 + depth * 0.5) : '0';
           card.style.filter = abs < 10 ? 'none' : `saturate(${0.6 + depth * 0.4}) brightness(${0.7 + depth * 0.3})`;

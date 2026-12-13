@@ -287,9 +287,14 @@ footer a:hover{color:#f1c40f}
 .dg-showcase .section-kicker{color:#f4d67a}
 .dg-showcase h2{color:#fff}
 .dg-showcase .lead{color:#dbe7f8}
-.dg-stage-wrap{position:relative;max-width:1100px;margin:14px auto 0;overflow:visible;user-select:none;height:560px}
-.dg3d-ring{position:relative;width:100%;height:100%;transform-style:preserve-3d;perspective:1200px;perspective-origin:50% 50%}
-.dg3d-card{position:absolute;left:50%;top:50%;width:min(400px,88vw);background:#fff;border-radius:22px;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform-style:preserve-3d;cursor:grab;backface-visibility:hidden;opacity:1;visibility:visible;filter:none}
+.dg-stage-wrap{position:relative;max-width:1100px;margin:14px auto 0;overflow:visible;user-select:none;height:560px;perspective:1200px;perspective-origin:50% 50%}
+.dg3d-ring{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.dg3d-card{position:absolute;left:50%;top:50%;width:min(400px,88vw);background:#fff;border-radius:22px;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform-style:preserve-3d;cursor:grab;backface-visibility:hidden;opacity:1;visibility:visible;filter:none;transform-origin:center center;transition:transform .45s ease,opacity .35s ease,filter .35s ease}
+.dg3d-card:nth-child(1){transform:translate(-50%,-50%) rotateY(0deg) translateZ(280px);z-index:5}
+.dg3d-card:nth-child(2){transform:translate(-50%,-50%) rotateY(72deg) translateZ(280px);opacity:.55;z-index:4}
+.dg3d-card:nth-child(3){transform:translate(-50%,-50%) rotateY(144deg) translateZ(280px);opacity:0;z-index:2}
+.dg3d-card:nth-child(4){transform:translate(-50%,-50%) rotateY(-144deg) translateZ(280px);opacity:0;z-index:2}
+.dg3d-card:nth-child(5){transform:translate(-50%,-50%) rotateY(-72deg) translateZ(280px);opacity:.55;z-index:4}
 .dg3d-card:active{cursor:grabbing}
 .dg3d-card img{width:100%;height:260px;object-fit:cover;display:block;background:#f0f4f8;pointer-events:none}
 .dg3d-card .dg3d-body{padding:18px 18px 16px}
@@ -467,15 +472,14 @@ img[loading="lazy"].loaded,img.loaded{opacity:1}
   .table-wrap{margin:0 -4px}
   table{min-width:600px}
   .dg-showcase{padding:52px 0 48px}
-  .dg3d-stage{height:auto;perspective:none;overflow:visible;margin-top:0}
-  .dg3d-ring{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 14px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .dg-stage-wrap{height:auto;perspective:none;overflow:visible;margin-top:0}
+  .dg3d-ring{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 14px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;perspective:none;transform-style:flat}
   .dg3d-ring::-webkit-scrollbar{display:none}
-  .dg3d-card{position:relative;left:auto;top:auto;width:86vw;min-width:86vw;max-width:400px;margin:0;transform:none !important;opacity:1 !important;filter:none !important;pointer-events:auto !important;scroll-snap-align:center;box-shadow:0 14px 30px rgba(0,0,0,.16)}
+  .dg3d-card{position:relative;left:auto;top:auto;width:86vw;min-width:86vw;max-width:400px;margin:0;transform:none !important;opacity:1 !important;filter:none !important;pointer-events:auto !important;scroll-snap-align:center;box-shadow:0 14px 30px rgba(0,0,0,.16);backface-visibility:visible}
   .dg3d-card img{height:240px}
   .dg3d-controls{gap:10px;margin-top:6px}
   .dg3d-btn{width:46px;height:46px}
   .dg3d-hint{flex-wrap:wrap;font-size:11px}
-  .dg3d-badge360{display:none}
   .dg-hint-desktop{display:none}
   .trade-copy,.trade-side{padding:22px}
   .trade-copy h3{font-size:26px}
@@ -519,7 +523,7 @@ img[loading="lazy"].loaded,img.loaded{opacity:1}
 .project-grid .project-card{display:flex;flex-direction:column;overflow:hidden;break-inside:avoid}
 
 /* DG 3D stage: prevent card overflow overlap */
-.dg3d-stage{overflow:hidden;}
+.dg-stage-wrap{overflow:visible}
 
 /* Trust strip: equal height items */
 .trust-item{display:flex;flex-direction:column;justify-content:center;min-height:72px}
