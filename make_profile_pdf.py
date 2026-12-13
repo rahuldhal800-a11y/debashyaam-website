@@ -426,9 +426,35 @@ for idx,(img,title,sub) in enumerate(catalog):
 if col!=0: cur_y += row_h
 pdf.set_y(cur_y+1)
 
+# PAGE 5B - GST & WORK ORDERS
+pdf.add_page()
+pdf.section('05','GST REGISTRATION & WORK ORDER EVIDENCE','Statutory registration documents and representative work order references.')
+pdf.subhead('GST Registration Certificates')
+imgs=[
+    ('gst-cert-1.jpg','GST Registration Certificate 1'),
+    ('gst-cert-2.jpg','GST Registration Certificate 2'),
+    ('gst-cert-3.jpg','GST Registration Certificate 3'),
+]
+y=pdf.get_y(); w=60; h=44; gap=5
+for idx,(img,cap) in enumerate(imgs):
+    row=idx//2; col=idx%2
+    x=10+col*(w+gap); yy=y+row*(h+10)
+    pdf.image_fit(img,x,yy,w,h,cap)
+pdf.set_y(y+2*(h+10)+2)
+
+pdf.subhead('U.S. Enterprises - Work Order / PO Evidence')
+pdf.bullets([
+    'KMV Projects Ltd. Purchase Order No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), project/delivery Paradeep, Odisha - included as supporting business document evidence.',
+    'Additional work orders and completion certificates are available on request during formal vendor/commercial review.',
+    'Civil works executed across building, road, boundary wall and drainage scopes for industrial/project requirements (as per U.S. Enterprises profile).'
+], size=8.2)
+
+pdf.subhead('Work Company Logos & References')
+pdf.body('Logos and reference letters of client companies (EPC contractors, industrial units and institutional partners) are available on request during formal onboarding. Project experience includes work associated with IOCL, Paradeep, NALCO and regional partners across Odisha.')
+
 # PAGE 6
 pdf.add_page()
-pdf.section('05','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
+pdf.section('06','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
 pdf.subhead('Selected / Representative Work Areas')
 pdf.bullets([
     'Industrial and infrastructure support works around Paradeep/IOCL-area and Odisha project corridors (project-based).',
@@ -462,7 +488,7 @@ pdf.box('DG Set Supply / Old DG Buy-Back / Upgrade (Keshari Solutions)',[
 
 # PAGE 7
 pdf.add_page()
-pdf.section('06','COMMERCIAL PROCESS & CONTACT','Quick response for site visits, quotations and DG upgrade enquiries.')
+pdf.section('07','COMMERCIAL PROCESS & CONTACT','Quick response for site visits, quotations and DG upgrade enquiries.')
 pdf.two_col_boxes('How to Start a Project',[
     'Share project location, scope and timeline.',
     'Send drawings/BOQ/photos if available.',
