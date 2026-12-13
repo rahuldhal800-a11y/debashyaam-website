@@ -41,7 +41,7 @@ class PDF(FPDF):
         self.set_y(-12)
         self.set_draw_color(*GOLD); self.line(10,self.get_y(),200,self.get_y())
         self.set_font('Helvetica','',6.6); self.set_text_color(105,105,105)
-        self.cell(0,7,safe('Call/WhatsApp: +91 79784 94929 (Biplab Keshari Parida)  |  debashyamconstruction@gmail.com  |  www.debashyamconstruction.vercel.app  |  Bhubaneswar, Odisha'),align='C')
+        self.cell(0,7,safe('Call/WhatsApp: +91 79784 94929 (Biplab Keshari Parida)  |  debashyamconstruction@gmail.com  |  rahuldhal800-a11y.github.io/debashyaam-website  |  Bhubaneswar, Odisha'),align='C')
 
     def section(self,num,title,subtitle=''):
         if self.get_y()>244: self.add_page()
@@ -249,7 +249,7 @@ pdf.set_y(204)
 pdf.box('Who We Are',[
     'Debashyaam Constructions Private Limited is an Odisha-based construction and infrastructure company delivering piling, foundation, industrial civil, road/drainage and project support services.',
     'With Keshari Solutions and our group network, we also execute DG power, electrical, fire safety and CCTV scopes - giving clients one coordinated team from mobilisation to handover.',
-    'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com | debashyamconstruction.vercel.app'
+    'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com | rahuldhal800-a11y.github.io/debashyaam-website'
 ], fill=PALE, border=GOLD)
 
 pdf.subhead('Core Capability Snapshot')
@@ -450,7 +450,7 @@ pdf.two_col_boxes('How to Start a Project',[
 pdf.box('Contact for Quotation / Site Visit',[
     'Biplab Keshari Parida  |  Phone/WhatsApp: +91 79784 94929',
     'Email: debashyamconstruction@gmail.com  |  use25parida@gmail.com  |  usenterprises25@gmail.com',
-    'Website: https://debashyamconstruction.vercel.app/',
+    'Website: https://rahuldhal800-a11y.github.io/debashyaam-website/',
     'Office: Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002',
     'Operational Hubs: Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'
 ], fill=(244,248,252), border=NAVY)
@@ -472,7 +472,7 @@ pdf.cell(0,6,safe("Ready to discuss your project or DG upgrade?"),new_x='LMARGIN
 pdf.set_x(14); pdf.set_font('Helvetica','B',9.5); pdf.set_text_color(255,220,120)
 pdf.cell(0,5,safe('Call/WhatsApp: +91 79784 94929  |  Biplab Keshari Parida'),new_x='LMARGIN',new_y='NEXT')
 pdf.set_x(14); pdf.set_font('Helvetica','',8.2); pdf.set_text_color(220,226,234)
-pdf.cell(0,5,safe('debashyamconstruction@gmail.com  |  debashyamconstruction.vercel.app  |  Bhubaneswar, Odisha'))
+pdf.cell(0,5,safe('debashyamconstruction@gmail.com  |  rahuldhal800-a11y.github.io/debashyaam-website  |  Bhubaneswar, Odisha'))
 
 pdf.output(str(OUT))
 shutil.copyfile(OUT, DOCS/OUT.name)
