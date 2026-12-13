@@ -7,10 +7,14 @@
   <meta name="description" content="Diesel generator sets from 45 kVA to 500 kVA by Keshari Solutions. Sell your old DG and upgrade to a new, more powerful CPCB-compliant silent DG with installation and service across Odisha." />
   <link rel="icon" href="../assets/images/logo.jpg" />
   <script>document.documentElement.className+=' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles/main.css" />
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="topbar"><div class="wrap"><div>DG Sets • Power Backup • Sales • Service • Odisha</div><div><a href="../assets/docs/Debashyaam_Constructions_Keshari_Solutions_Company_Profile_FINAL.pdf" target="_blank">Download Profile (PDF)</a></div></div></div>
   <header>
     <div class="wrap nav">
@@ -299,6 +303,14 @@
       ring.addEventListener('scroll', ()=>{ if(!mobile()) return; const mid=ring.scrollLeft + ring.clientWidth*0.35; let nearest=0,best=Infinity; cards.forEach((card,i)=>{ const d=Math.abs(card.offsetLeft-mid); if(d<best){best=d; nearest=i;} }); if(nearest!==index){ index=nearest; if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,i)=>d.classList.toggle('active', i===index)); } }, {passive:true});
       window.addEventListener('resize', ()=>{ layout(); if(mobile()) stopAuto(); else if(!auto) startAuto(); }); try { layout(); startAuto(); } catch(e) { /* no-op */ }
     })();
+  </script>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script>
+  (function(){const p=document.getElementById('scrollProgress'),b=document.getElementById('backTop');
+  window.addEventListener('scroll',()=>{const h=document.documentElement,s=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100; if(p)p.style.width=s+'%'; if(b)b.classList.toggle('show',h.scrollTop>500);},{passive:true});
+  if(b)b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('mainNav'),btn=document.getElementById('menuBtn'); if(n)n.classList.remove('show'); if(btn)btn.setAttribute('aria-expanded','false');}));
+  })();
   </script>
 </body>
 </html>

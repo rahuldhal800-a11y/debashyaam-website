@@ -6,9 +6,13 @@
   <title>Debashyaam Constructions | Piling, RCC, Roads & Infrastructure Contractor in Odisha</title>
   <meta name="description" content="Debashyaam Constructions Pvt. Ltd. — deep foundation piling, RCC buildings, industrial roads, drainage and heavy civil works across Odisha." />
   <link rel="icon" href="../assets/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles/main.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="topbar">
     <div class="wrap">
       <div>📍 Bhubaneswar • Paradeep • Khordha • Jagatsinghpur • Jajpur</div>
@@ -240,6 +244,14 @@
     const btn=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
     btn&&btn.addEventListener('click',()=>nav.classList.toggle('open'));
     nav&&nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<721)nav.classList.remove('open')}));
+  </script>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script>
+  (function(){const p=document.getElementById('scrollProgress'),b=document.getElementById('backTop');
+  window.addEventListener('scroll',()=>{const h=document.documentElement,s=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100; if(p)p.style.width=s+'%'; if(b)b.classList.toggle('show',h.scrollTop>500);},{passive:true});
+  if(b)b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('mainNav'),btn=document.getElementById('menuBtn'); if(n)n.classList.remove('show'); if(btn)btn.setAttribute('aria-expanded','false');}));
+  })();
   </script>
 </body>
 </html>

@@ -6,9 +6,13 @@
   <title>Keshari Solutions | Electrical, DG, Fire, CCTV & Industrial Equipment</title>
   <meta name="description" content="Keshari Solutions — 11 kV electrical works, transformers, DG sets, fire hydrants, CCTV, solar lighting and industrial equipment sales & service in Odisha." />
   <link rel="icon" href="../assets/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles/main.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="topbar"><div class="wrap"><div>Electrical • Power • Fire • Security • Lighting • Industrial Equipment</div><div><a href="../assets/docs/Debashyaam_Constructions_Keshari_Solutions_Company_Profile_FINAL.pdf" target="_blank">Download Profile (PDF)</a></div></div></div>
   <header>
     <div class="wrap nav">
@@ -210,6 +214,14 @@
         track.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true}); sync();
       }
     });
+  </script>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script>
+  (function(){const p=document.getElementById('scrollProgress'),b=document.getElementById('backTop');
+  window.addEventListener('scroll',()=>{const h=document.documentElement,s=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100; if(p)p.style.width=s+'%'; if(b)b.classList.toggle('show',h.scrollTop>500);},{passive:true});
+  if(b)b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('mainNav'),btn=document.getElementById('menuBtn'); if(n)n.classList.remove('show'); if(btn)btn.setAttribute('aria-expanded','false');}));
+  })();
   </script>
 </body>
 </html>

@@ -18,6 +18,9 @@
   <link rel="icon" type="image/x-icon" href="assets/images/logo.jpg" />
   <link rel="apple-touch-icon" href="assets/images/logo.jpg" />
   <link rel="preload" as="image" href="assets/images/webp/piling-rig-reinforcement-medium.webp" imagesrcset="assets/images/webp/piling-rig-reinforcement-medium.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="preload" as="style" href="styles/main.css" />
 
   <meta property="og:type" content="website" />
@@ -681,9 +684,9 @@
         <div class="project-card" data-category="road">
           <div class="project-img">
             <picture>
-              <source srcset="assets/images/webp/project-road-construction-large.webp" type="image/webp" />
-              <source srcset="assets/images/webp/project-road-construction-medium.webp" type="image/webp" media="(max-width: 720px)" />
-              <img src="assets/images/project-road-construction.jpg" alt="Road construction and paver work" loading="lazy" decoding="async" />
+              <source srcset="assets/images/webp/road-paver-works-large.webp" type="image/webp" />
+              <source srcset="assets/images/webp/road-paver-works-medium.webp" type="image/webp" media="(max-width: 720px)" />
+              <img src="assets/images/road-paver-works.jpg" alt="Road paver and construction works at site" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div class="project-overlay">
@@ -695,29 +698,29 @@
         <div class="project-card" data-category="boundary">
           <div class="project-img">
             <picture>
-              <source srcset="assets/images/webp/project-boundary-wall-large.webp" type="image/webp" />
-              <source srcset="assets/images/webp/project-boundary-wall-medium.webp" type="image/webp" media="(max-width: 720px)" />
-              <img src="assets/images/project-boundary-wall.jpg" alt="Boundary wall masonry work" loading="lazy" decoding="async" />
+              <source srcset="assets/images/webp/pillar-formwork-ladder-large.webp" type="image/webp" />
+              <source srcset="assets/images/webp/pillar-formwork-ladder-medium.webp" type="image/webp" media="(max-width: 720px)" />
+              <img src="assets/images/pillar-formwork-ladder.jpg" alt="Pillar formwork and RCC structural work at site" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div class="project-overlay">
-            <span class="project-tag">Boundary Wall</span>
-            <h3 class="project-title">Boundary Wall</h3>
-            <span class="project-loc">Masonry / site boundary</span>
+            <span class="project-tag">RCC Structure</span>
+            <h3 class="project-title">Pillar & Formwork</h3>
+            <span class="project-loc">RCC structural execution</span>
           </div>
         </div>
         <div class="project-card" data-category="building">
           <div class="project-img">
             <picture>
-              <source srcset="assets/images/webp/project-g4-residential-large.webp" type="image/webp" />
-              <source srcset="assets/images/webp/project-g4-residential-medium.webp" type="image/webp" media="(max-width: 720px)" />
-              <img src="assets/images/project-g4-residential.jpg" alt="G+4 residential building construction" loading="lazy" decoding="async" />
+              <source srcset="assets/images/webp/rcc-building-site-large.webp" type="image/webp" />
+              <source srcset="assets/images/webp/rcc-building-site-medium.webp" type="image/webp" media="(max-width: 720px)" />
+              <img src="assets/images/rcc-building-site.jpg" alt="RCC building construction site" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div class="project-overlay">
-            <span class="project-tag">Residential</span>
-            <h3 class="project-title">G+4 Residential</h3>
-            <span class="project-loc">Building construction</span>
+            <span class="project-tag">Building Works</span>
+            <h3 class="project-title">RCC Building Construction</h3>
+            <span class="project-loc">Structural site execution</span>
           </div>
         </div>
         <div class="project-card" data-category="foundation">
@@ -937,7 +940,7 @@
   <a class="float-wa" href="https://wa.me/917978494929?text=Hello%20Biplab%20Sir%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
   <div class="sticky-cta">
     <a class="call" href="tel:+917978494929">Call Now</a>
-    <a class="mail" href="https://wa.me/917978494929?text=Hello%20Biplab%20Sir%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="wa" href="https://wa.me/917978494929?text=Hello%20Biplab%20Sir%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -1070,8 +1073,24 @@
 
       // Image loaded fade-in
       document.querySelectorAll('img[loading="lazy"]').forEach(img=>{
-        img.addEventListener('load',()=>img.classList.add('loaded'));
+        if(img.complete) img.classList.add('loaded');
+        else img.addEventListener('load',()=>img.classList.add('loaded'), {once:true});
       });
+
+      // Scroll progress + back to top
+      const progress = document.getElementById('scrollProgress');
+      const backTop = document.getElementById('backTop');
+      window.addEventListener('scroll', ()=>{
+        const h = document.documentElement;
+        const scrolled = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+        if(progress) progress.style.width = scrolled + '%';
+        if(backTop) backTop.classList.toggle('show', h.scrollTop > 500);
+      }, {passive:true});
+      if(backTop) backTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+      document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click', ()=>{ 
+        const nav = document.getElementById('mainNav'); const btn = document.getElementById('menuBtn');
+        if(nav) nav.classList.remove('show'); if(btn) btn.setAttribute('aria-expanded','false');
+      }));
 
       // Project chip filter
       const chips=document.querySelectorAll('.chip');
