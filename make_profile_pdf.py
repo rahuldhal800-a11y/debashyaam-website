@@ -41,7 +41,7 @@ class PDF(FPDF):
         self.set_y(-12)
         self.set_draw_color(*GOLD); self.line(10,self.get_y(),200,self.get_y())
         self.set_font('Helvetica','',6.6); self.set_text_color(105,105,105)
-        self.cell(0,7,safe('Call/WhatsApp: +91 79784 94929 (Biplab Keshari Parida)  |  debashyamconstruction@gmail.com  |  rahuldhal800-a11y.github.io/debashyaam-website  |  Bhubaneswar, Odisha'),align='C')
+        self.cell(0,7,safe('Call/WhatsApp: +91 79784 94929 (Biplab Keshari Parida)  |  debashyamconstruction@gmail.com  |  Bhubaneswar, Odisha'),align='C')
 
     def section(self,num,title,subtitle=''):
         if self.get_y()>244: self.add_page()
@@ -228,8 +228,6 @@ pdf.set_xy(52,66); pdf.set_font('Helvetica','B',8.8); pdf.set_text_color(*NAVY)
 pdf.cell(76,7,safe('  Call/WhatsApp: +91 79784 94929  '),fill=True,new_x='LMARGIN',new_y='NEXT')
 pdf.set_xy(52,75); pdf.set_font('Helvetica','',7.8); pdf.set_text_color(225,230,236)
 pdf.cell(0,5,safe('Biplab Keshari Parida  |  debashyamconstruction@gmail.com'),new_x='LMARGIN',new_y='NEXT')
-pdf.set_xy(52,82); pdf.set_font('Helvetica','',7.1); pdf.set_text_color(210,218,228)
-pdf.cell(0,5,safe('rahuldhal800-a11y.github.io/debashyaam-website/'),new_x='LMARGIN',new_y='NEXT')
 
 pdf.set_y(100); pdf.set_font('Helvetica','B',15); pdf.set_text_color(*NAVY)
 pdf.cell(0,8,safe('CORPORATE CAPABILITY PROFILE'),align='C',new_x='LMARGIN',new_y='NEXT')
@@ -355,7 +353,7 @@ imgs=[
     ('project-road-construction.jpg','Road construction / paver work'),
     ('project-boundary-wall.jpg','Boundary wall / masonry work'),
     ('project-g4-residential.jpg','G+4 residential building construction'),
-    ('equip-dg-real.jpg','DG set (real equipment photo)'),
+    ('piling-rig-reinforcement.jpg','Piling & reinforcement work'),
     ('rcc-building-site.jpg','RCC building/site work'),
     ('road-paver-works.jpg','Road & paver execution'),
 ]
@@ -392,21 +390,21 @@ pdf.set_y(y+3*(cell_h+8)+2)
 pdf.add_page()
 pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet item shown below for quick visual reference.')
 catalog=[
-    ('equip-backhoe.jpg','Mait 180 / Rotary Piling Rig','Qty: 1 (project/reference photo)'),
-    ('equip-piling-rig.jpg','SR 40 SOILEMAC Rig','Qty: 1 (representative)'),
     ('equip-backhoe.jpg','Mait HR 130 / Rig Support','Qty: 1 (representative)'),
-    ('equip-sheet-piles.jpg','Sheet Piles','500 MT (representative)'),
-    ('equip-excavator.jpg','Excavators (Hitachi & JCB)','Qty: 6 (representative)'),
-    ('equip-crane.jpg','Farana F15 MT Crane','Qty: 1 (representative)'),
-    ('equip-dg-real.jpg','DG Set - 125 KVA','Qty: 1 (real equipment photo)'),
-    ('equip-generator-portable.jpg','DG Set - 45 KVA','Qty: 1 (representative)'),
-    ('equip-vibrator.jpg','Rod / Needle Vibrators','Qty: 24 (representative)'),
-    ('equip-water-pump.jpg','Dewatering Pumps','Qty: 2 (representative)'),
-    ('equip-welding2.jpg','Welding Setups (2/3 Phase)','Qty: 2 (representative)'),
-    ('equip-truck.jpg','HMV Trucks & Trailers','Qty: 5 (representative)'),
     ('equip-bolero.jpg','Bolero Campers & Support','Qty: 3 (representative)'),
-    ('equip-concrete-pump.jpg','Concrete Pump / Placement Support','Project basis (representative)'),
     ('equip-roller.jpg','Roller / Compaction Support','Project basis (representative)'),
+    ('equip-concrete-pump.jpg','Concrete Pump / Placement Support','Project basis (representative)'),
+    ('equip-concrete-pump3.jpg','Concrete Pump 3 / Placement','Project basis (representative)'),
+    ('equip-dg-generic.jpg','DG Set Generic','Qty: 1 (representative)'),
+    ('equip-dg-generic2.jpg','DG Set Generic 2','Qty: 1 (representative)'),
+    ('equip-generator-portable.jpg','DG Set - 45 KVA Portable','Qty: 1 (representative)'),
+    ('equip-water-pump2.jpg','Water Pump 2','Qty: 2 (representative)'),
+    ('equip-truck2.jpg','HMV Truck 2','Qty: 5 (representative)'),
+    ('dg-real-sdmo.jpg','SDMO Diesel Generator','Qty: 1 (real photo)'),
+    ('dg-real-cat.jpg','Caterpillar DG Set','Qty: 1 (real photo)'),
+    ('dg-real-cat-industrial.jpg','Caterpillar Industrial DG','Qty: 1 (real photo)'),
+    ('mep-dg-substation.jpg','DG + Substation Setup','Installed (real project photo)'),
+    ('equip-welding.jpg','Welding Setup','Qty: 2 (representative)'),
 ]
 cur_y=pdf.get_y(); col=0; cw=60; ch=30; gapx=5; row_h=43
 for idx,(img,title,sub) in enumerate(catalog):
@@ -441,12 +439,12 @@ pdf.bullets([
 ])
 pdf.subhead('Project Visuals')
 imgs=[
-    ('project-road-construction.jpg','Road construction work'),
-    ('project-boundary-wall.jpg','Boundary wall work'),
-    ('project-g4-residential.jpg','G+4 residential building'),
-    ('equip-concrete-pump3.jpg','Piling & reinforcement'),
-    ('equip-crane.jpg','Crane operations'),
-    ('mep-dg-substation.jpg','DG / substation'),
+    ('equip-concrete-pump.jpg','Concrete pump placement work'),
+    ('equip-concrete-pump3.jpg','Concrete pump support'),
+    ('equip-dg-generic.jpg','DG set generic reference'),
+    ('equip-dg-generic2.jpg','DG set generic reference 2'),
+    ('equip-generator-portable.jpg','Portable DG set'),
+    ('mep-dg-substation.jpg','DG / substation work'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
@@ -483,7 +481,6 @@ pdf.two_col_boxes('How to Start a Project',[
 pdf.box('Contact for Quotation / Site Visit',[
     'Biplab Keshari Parida  |  Phone/WhatsApp: +91 79784 94929',
     'Email: debashyamconstruction@gmail.com  |  use25parida@gmail.com  |  usenterprises25@gmail.com',
-    'Website: https://rahuldhal800-a11y.github.io/debashyaam-website/',
     'Office: Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002',
     'Operational Hubs: Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'
 ], fill=(244,248,252), border=NAVY)
@@ -505,7 +502,7 @@ pdf.cell(0,6,safe("Ready to discuss your project or DG upgrade?"),new_x='LMARGIN
 pdf.set_x(14); pdf.set_font('Helvetica','B',9.5); pdf.set_text_color(255,220,120)
 pdf.cell(0,5,safe('Call/WhatsApp: +91 79784 94929  |  Biplab Keshari Parida'),new_x='LMARGIN',new_y='NEXT')
 pdf.set_x(14); pdf.set_font('Helvetica','',8.2); pdf.set_text_color(220,226,234)
-pdf.cell(0,5,safe('debashyamconstruction@gmail.com  |  rahuldhal800-a11y.github.io/debashyaam-website  |  Bhubaneswar, Odisha'))
+pdf.cell(0,5,safe('debashyamconstruction@gmail.com  |  Bhubaneswar, Odisha'))
 
 pdf.output(str(OUT))
 shutil.copyfile(OUT, DOCS/OUT.name)
