@@ -483,3 +483,46 @@ img[loading="lazy"].loaded,img.loaded{opacity:1}
 .stat .n{transition:transform .3s ease}
 .stat:hover .n{transform:scale(1.06)}
 @media (max-width:720px){.split-cta{padding:22px}.split-cta-actions,.split-cta-actions .btn{width:100%}.split-cta-actions{flex-direction:column}}
+
+/* ===== Overlap & Layout Fixes ===== */
+/* Hero: prevent text/card overlap */
+.hero{display:flex;align-items:center;justify-content:flex-start;padding-top:20px;padding-bottom:60px}
+.hero .wrap{align-items:flex-start;min-height:auto}
+@media (max-width:720px){
+  .hero .wrap{grid-template-columns:1fr;padding:52px 16px 44px;gap:24px}
+  .hero{min-height:auto}
+}
+
+/* Sticky CTA: keep above footer, don't overlap */
+.sticky-cta{z-index:90;margin-bottom:14px}
+
+/* Back to top */
+.back-top{z-index:60}
+
+/* Project cards: prevent overlap on filter */
+.project-grid .project-card{display:flex;flex-direction:column;overflow:hidden;break-inside:avoid}
+
+/* DG 3D stage: prevent card overflow overlap */
+.dg3d-stage{overflow:hidden;}
+
+/* Trust strip: equal height items */
+.trust-item{display:flex;flex-direction:column;justify-content:center;min-height:72px}
+
+/* Compare cards: equal height */
+.dg-compare-card{display:flex;flex-direction:column}
+
+/* Section spacing to prevent overlap */
+section{position:relative}
+
+/* Ensure images don't overflow containers */
+img{max-width:100%;height:auto;display:block}
+
+/* Footer spacing */
+footer{margin-top:0;padding-bottom:40px}
+
+/* Mobile: prevent overlap between sticky CTA and back-top */
+@media (max-width:720px){
+  .back-top{bottom:100px}
+  .sticky-cta{bottom:12px;left:12px;right:12px;padding:8px;border-radius:14px}
+  .sticky-cta a{padding:12px 8px;font-size:13px}
+}

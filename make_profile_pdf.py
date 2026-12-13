@@ -238,7 +238,7 @@ pdf.image_fit('piling-rig-reinforcement.jpg',10,113,124,66,'Real project: rotary
 pdf.image_fit('mep-dg-substation.jpg',137,113,63,31,'DG / substation work')
 pdf.image_fit('rcc-building-site.jpg',137,148,63,31,'RCC building work')
 
-facts=[('CIN','U43299OD2025PTC051815'),('GSTIN','21AAMCD2723J1ZU'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
+facts=[('CIN','U43299OD2025PTC051815'),('GSTIN','21AAMCD2723J1ZU'),('Incorporated','2025 (Companies Act, Odisha)'),('GST Effective','24 Dec 2025'),('Turnover','Project-based; detailed figures available on formal vendor review'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
 x=10
 for k,v in facts:
     pdf.set_fill_color(248,250,252); pdf.set_draw_color(*LINE); pdf.rect(x,183,46.25,14,'DF')
@@ -315,9 +315,27 @@ pdf.kv([
     ('Leadership / Directors','Bishnu Prasad Lenka (DIN: 11439881), Biplab Keshari Parida, Ullas Chandra Barik, Somanatha Nayak'),
     ('Registered Entity','Debashyaam Constructions Private Limited (CIN: U43299OD2025PTC051815)'),
     ('GSTIN','21AAMCD2723J1ZU (Regular, effective 24 Dec 2025)'),
+    ('Turnover','Project-based; audited turnover figures available on formal vendor/commercial review'),
     ('Office','Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002'),
     ('Operational Hubs','Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'),
 ])
+
+# Legal & Statutory Compliance section
+pdf.add_page()
+pdf.section('02A','LEGAL & STATUTORY COMPLIANCE','Incorporation, GST, work order evidence and turnover disclosures for vendor onboarding.')
+pdf.kv([
+    ('Company Name','Debashyaam Constructions Private Limited'),
+    ('CIN','U43299OD2025PTC051815 (Registered under Companies Act, 2013, Odisha)'),
+    ('GSTIN','21AAMCD2723J1ZU (Regular taxpayer, effective 24 December 2025)'),
+    ('Incorporation Year','2025'),
+    ('Registered Office','Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002'),
+    ('Turnover','Project-based turnover; detailed audited figures available on request during formal vendor/commercial review'),
+    ('Work Order Evidence','KMV Projects Ltd. PO No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), Paradeep, Odisha'),
+    ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
+    ('Director DIN','Bishnu Prasad Lenka (DIN: 11439881)'),
+    ('Group Entity','Keshari Solutions | U.S. Enterprises (Legacy, est. 12 Nov 2020, Paradip, Odisha)'),
+])
+pdf.body('All statutory documents (CIN incorporation certificate, GST registration certificates, work orders, and financial statements) are available for verification during formal vendor onboarding or commercial discussion.', size=8.2)
 
 # PAGE 3 - U.S. ENTERPRISES LEGACY
 pdf.add_page()
