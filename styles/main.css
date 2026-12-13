@@ -308,6 +308,9 @@ footer a:hover{color:#f1c40f}
 .dg3d-hint .pill{background:#fff}
 .dg3d-badge360{position:absolute;right:12px;top:12px;z-index:5;background:rgba(16,42,79,.88);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
 
+/* DG 3D fallback: ensure stage always visible even if reveal JS delays */
+.dg3d-stage{opacity:1 !important;visibility:visible !important}
+
 /* DG page */
 .dg-page-hero{background:linear-gradient(120deg,rgba(10,25,52,.90),rgba(18,43,82,.68)),url('../assets/images/webp/mep-dg-substation-medium.webp') center/cover no-repeat}
 .dg-spec-table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
