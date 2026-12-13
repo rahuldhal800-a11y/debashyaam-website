@@ -250,7 +250,7 @@
   (function(){const p=document.getElementById('scrollProgress'),b=document.getElementById('backTop');
   window.addEventListener('scroll',()=>{const h=document.documentElement,s=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100; if(p)p.style.width=s+'%'; if(b)b.classList.toggle('show',h.scrollTop>500);},{passive:true});
   if(b)b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('mainNav'),btn=document.getElementById('menuBtn'); if(n)n.classList.remove('show'); if(btn)btn.setAttribute('aria-expanded','false');}));
+  document.querySelectorAll('nav.links a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('navLinks'),btn=document.getElementById('menuBtn'); if(n)n.classList.remove('open'); if(btn)btn.setAttribute('aria-expanded','false');}));
   })();
   </script>
 </body>

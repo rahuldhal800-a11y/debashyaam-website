@@ -81,10 +81,19 @@ body.reveal-ready .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal.delay1{transition-delay:.1s}.reveal.delay2{transition-delay:.2s}.reveal.delay3{transition-delay:.3s}.reveal.delay4{transition-delay:.4s}
 
 /* Sections */
-section{padding:80px 0}
+section{padding:72px 0;position:relative;overflow-x:hidden}
+section + section{margin-top:0}
 .section-kicker{font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#d4a017;margin-bottom:12px;display:inline-block}
 h2{font-family:var(--font-display);font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 18px;color:var(--navy);letter-spacing:-.3px}
 .lead{font-size:17px;color:#475569;max-width:800px;margin:0 0 32px;line-height:1.8}
+
+/* Split CTA (Group Strength) - fix text contrast on dark background */
+.split-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,#0f243e,#1e3a5f);color:#fff;padding:36px 40px;border-radius:24px;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.08)}
+.split-cta h2,.split-cta h3{color:#fff}
+.split-cta p{color:#d8e2ec;margin:0;max-width:700px;line-height:1.6}
+.split-cta-actions{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.split-cta-actions .btn.primary{box-shadow:0 8px 20px rgba(241,196,15,.25)}
+@media (max-width:720px){.split-cta{padding:26px 22px;flex-direction:column;align-items:flex-start;text-align:left}.split-cta-actions{width:100%;justify-content:flex-start}.split-cta-actions .btn{width:auto}}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -405,7 +414,7 @@ img[loading="lazy"].loaded,img.loaded{opacity:1}
   .equip-real-grid{grid-template-columns:repeat(3,1fr)}
   .menu-btn{display:inline-flex}
   nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;flex-direction:column;align-items:stretch;box-shadow:0 10px 24px rgba(0,0,0,.06)}
-  nav.links.show{display:flex}
+  nav.links.open{display:flex}
   nav.links a{padding:12px 10px}
 }
 @media (max-width:720px){
@@ -470,17 +479,12 @@ img[loading="lazy"].loaded,img.loaded{opacity:1}
 }
 
 /* Missing component styles */
-.split-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(135deg,#0f243e,#1e3a5f);color:#fff;padding:32px 36px;border-radius:24px;box-shadow:var(--shadow-lg)}
-.split-cta h3{margin:0 0 8px;font-size:28px;color:#fff;font-family:var(--font-display)}
-.split-cta p{margin:0;color:#d8e2ec;font-size:15px;max-width:700px}
-.split-cta-actions{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}
 .about-pill{display:inline-block;background:#fff8e6;color:#8a5a00;border:1px solid #f0dea8;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;margin:4px 6px 4px 0}
 .hero-badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .h-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;color:#eef4ff;backdrop-filter:blur(4px)}
 .section-head{margin-bottom:10px}
 .stat .n{transition:transform .3s ease}
 .stat:hover .n{transform:scale(1.06)}
-@media (max-width:720px){.split-cta{padding:22px}.split-cta-actions,.split-cta-actions .btn{width:100%}.split-cta-actions{flex-direction:column}}
 
 /* ===== Overlap & Layout Fixes ===== */
 /* Hero: prevent text/card overlap — single consolidated definition */
