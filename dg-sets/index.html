@@ -265,7 +265,7 @@
       const next = document.getElementById('dgNext');
       const total = cards.length;
       let index = 0, auto=null, dragging=false, startX=0, dragDelta=0, pointerId=null;
-      function radius(){ return Math.min(360, Math.max(180, stage.clientWidth * 0.30)); }
+      function radius(){ return Math.min(460, Math.max(220, stage.clientWidth * 0.35)); }
       const mobile = () => window.matchMedia ? window.matchMedia('(max-width: 720px)').matches : (window.innerWidth <= 720);
       function layout(){
         if(mobile()){

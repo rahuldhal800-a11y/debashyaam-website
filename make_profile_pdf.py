@@ -355,7 +355,7 @@ imgs=[
     ('project-road-construction.jpg','Road construction / paver work'),
     ('project-boundary-wall.jpg','Boundary wall / masonry work'),
     ('project-g4-residential.jpg','G+4 residential building construction'),
-    ('piling-rig-reinforcement.jpg','Piling & reinforcement work'),
+    ('equip-dg-real.jpg','DG set (real equipment photo)'),
     ('rcc-building-site.jpg','RCC building/site work'),
     ('road-paver-works.jpg','Road & paver execution'),
 ]
@@ -392,7 +392,7 @@ pdf.set_y(y+3*(cell_h+8)+2)
 pdf.add_page()
 pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet item shown below for quick visual reference.')
 catalog=[
-    ('piling-rig-reinforcement.jpg','Mait 180 / Rotary Piling Rig','Qty: 1 (project/reference photo)'),
+    ('equip-backhoe.jpg','Mait 180 / Rotary Piling Rig','Qty: 1 (project/reference photo)'),
     ('equip-piling-rig.jpg','SR 40 SOILEMAC Rig','Qty: 1 (representative)'),
     ('equip-backhoe.jpg','Mait HR 130 / Rig Support','Qty: 1 (representative)'),
     ('equip-sheet-piles.jpg','Sheet Piles','500 MT (representative)'),
@@ -444,7 +444,7 @@ imgs=[
     ('project-road-construction.jpg','Road construction work'),
     ('project-boundary-wall.jpg','Boundary wall work'),
     ('project-g4-residential.jpg','G+4 residential building'),
-    ('piling-rig-reinforcement.jpg','Piling & reinforcement'),
+    ('equip-concrete-pump3.jpg','Piling & reinforcement'),
     ('equip-crane.jpg','Crane operations'),
     ('mep-dg-substation.jpg','DG / substation'),
 ]
