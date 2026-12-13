@@ -33,7 +33,7 @@ class PDF(FPDF):
         self.set_fill_color(*GOLD); self.rect(0,13,210,0.8,'F')
         self.set_xy(10,2.8)
         self.set_font('Helvetica','B',7.5); self.set_text_color(255,255,255)
-        self.cell(118,6,safe('DEBASHYAAM CONSTRUCTIONS PVT. LTD.  |  KESHARI SOLUTIONS'))
+        self.cell(120,6,safe('DEBASHYAAM CONSTRUCTIONS PVT. LTD.  |  KESHARI SOLUTIONS'))
         self.set_text_color(242,199,110)
         self.cell(0,6,safe(f'Company Profile  |  Page {self.page_no()}'),align='R',new_x='LMARGIN',new_y='NEXT')
         self.ln(7)
@@ -141,7 +141,7 @@ class PDF(FPDF):
                 yy=self.get_y()
         self.set_y(y+box_h+3)
 
-    def checklist(self,items,cols=2):
+    def checklist(self,items):
         if self.get_y()>245: self.add_page()
         y=self.get_y(); colw=92; left=items[::2]; right=items[1::2]; maxlen=max(len(left),len(right)); rowh=7.2
         for i in range(maxlen):
@@ -208,48 +208,52 @@ pdf.set_author('Debashyaam Constructions Private Limited')
 
 # COVER
 pdf.add_page()
-pdf.set_fill_color(*NAVY); pdf.rect(0,0,210,90,'F')
-pdf.set_fill_color(24,52,96); pdf.rect(136,0,74,90,'F')
-pdf.set_fill_color(*GOLD); pdf.rect(0,90,210,3,'F')
+pdf.set_fill_color(*NAVY); pdf.rect(0,0,210,92,'F')
+pdf.set_fill_color(24,52,96); pdf.rect(136,0,74,92,'F')
+pdf.set_fill_color(*GOLD); pdf.rect(0,92,210,3,'F')
 logo=I('logo.jpg')
 if logo:
     try: pdf.image(logo,x=12,y=11,w=34)
     except Exception: pass
-pdf.set_xy(52,12); pdf.set_font('Helvetica','B',23); pdf.set_text_color(*WHITE)
+pdf.set_xy(52,12); pdf.set_font('Helvetica','B',22); pdf.set_text_color(*WHITE)
 pdf.multi_cell(145,9,safe('DEBASHYAAM CONSTRUCTIONS\nPRIVATE LIMITED'))
-pdf.set_xy(52,39); pdf.set_font('Helvetica','',10.5); pdf.set_text_color(228,233,240)
-pdf.cell(0,6,safe('In association with  |  KESHARI SOLUTIONS'),new_x='LMARGIN',new_y='NEXT')
-pdf.set_xy(52,49); pdf.set_font('Helvetica','B',9.3); pdf.set_text_color(255,218,120)
+pdf.set_xy(52,38); pdf.set_font('Helvetica','',10.2); pdf.set_text_color(228,233,240)
+pdf.cell(0,6,safe('In association with  |  KESHARI SOLUTIONS  |  U.S. ENTERPRISES (Legacy)'),new_x='LMARGIN',new_y='NEXT')
+pdf.set_xy(52,48); pdf.set_font('Helvetica','B',9.2); pdf.set_text_color(255,218,120)
 pdf.cell(0,6,safe('ENGINEERED FOUNDATIONS. LIMITLESS HORIZONS.'),new_x='LMARGIN',new_y='NEXT')
-pdf.set_xy(52,58); pdf.set_font('Helvetica','',8.0); pdf.set_text_color(220,225,232)
-pdf.cell(0,5,safe('Civil  |  Piling  |  Infrastructure  |  Electrical  |  DG Sets  |  Fire  |  CCTV'),new_x='LMARGIN',new_y='NEXT')
+pdf.set_xy(52,57); pdf.set_font('Helvetica','',7.8); pdf.set_text_color(220,225,232)
+pdf.cell(0,5,safe('Civil  |  Piling  |  Roads  |  Buildings  |  DG Sets  |  Electrical  |  Fire  |  CCTV'),new_x='LMARGIN',new_y='NEXT')
 pdf.set_fill_color(255,255,255)
-pdf.set_xy(52,67); pdf.set_font('Helvetica','B',8.8); pdf.set_text_color(*NAVY)
-pdf.cell(74,7,safe('  Call/WhatsApp: +91 79784 94929  '),fill=True,new_x='LMARGIN',new_y='NEXT')
-pdf.set_xy(52,76); pdf.set_font('Helvetica','',7.8); pdf.set_text_color(225,230,236)
+pdf.set_xy(52,66); pdf.set_font('Helvetica','B',8.8); pdf.set_text_color(*NAVY)
+pdf.cell(76,7,safe('  Call/WhatsApp: +91 79784 94929  '),fill=True,new_x='LMARGIN',new_y='NEXT')
+pdf.set_xy(52,75); pdf.set_font('Helvetica','',7.8); pdf.set_text_color(225,230,236)
 pdf.cell(0,5,safe('Biplab Keshari Parida  |  debashyamconstruction@gmail.com'),new_x='LMARGIN',new_y='NEXT')
+pdf.set_xy(52,82); pdf.set_font('Helvetica','',7.1); pdf.set_text_color(210,218,228)
+pdf.cell(0,5,safe('rahuldhal800-a11y.github.io/debashyaam-website/'),new_x='LMARGIN',new_y='NEXT')
 
-pdf.set_y(97); pdf.set_font('Helvetica','B',15); pdf.set_text_color(*NAVY)
+pdf.set_y(100); pdf.set_font('Helvetica','B',15); pdf.set_text_color(*NAVY)
 pdf.cell(0,8,safe('CORPORATE CAPABILITY PROFILE'),align='C',new_x='LMARGIN',new_y='NEXT')
 pdf.set_font('Helvetica','',9.0); pdf.set_text_color(*MUTED)
 pdf.cell(0,5,safe('Construction, Foundation, Industrial Civil, Power Backup & MEP Services across Odisha'),align='C',new_x='LMARGIN',new_y='NEXT')
 
-pdf.image_fit('piling-rig-reinforcement.jpg',10,110,124,72,'Real project: rotary piling rig and reinforcement cage fabrication.')
-pdf.image_fit('mep-dg-substation.jpg',137,110,63,34,'DG / substation work')
-pdf.image_fit('rcc-building-site.jpg',137,148,63,34,'RCC building work')
+pdf.image_fit('piling-rig-reinforcement.jpg',10,113,124,66,'Real project: rotary piling rig and reinforcement cage fabrication.')
+pdf.image_fit('mep-dg-substation.jpg',137,113,63,31,'DG / substation work')
+pdf.image_fit('rcc-building-site.jpg',137,148,63,31,'RCC building work')
 
 facts=[('CIN','U43299OD2025PTC051815'),('GSTIN','21AAMCD2723J1ZU'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
 x=10
 for k,v in facts:
-    pdf.set_fill_color(248,250,252); pdf.set_draw_color(*LINE); pdf.rect(x,186,46.25,14,'DF')
-    pdf.set_xy(x+2,187.5); pdf.set_font('Helvetica','B',6.8); pdf.set_text_color(*GOLD); pdf.cell(42,3,safe(k))
-    pdf.set_xy(x+2,191.5); pdf.set_font('Helvetica','',6.8); pdf.set_text_color(*DARK); pdf.multi_cell(42,3.2,safe(v))
+    pdf.set_fill_color(248,250,252); pdf.set_draw_color(*LINE); pdf.rect(x,183,46.25,14,'DF')
+    pdf.set_xy(x+2,184.5); pdf.set_font('Helvetica','B',6.8); pdf.set_text_color(*GOLD); pdf.cell(42,3,safe(k))
+    pdf.set_xy(x+2,188.5); pdf.set_font('Helvetica','',6.8); pdf.set_text_color(*DARK); pdf.multi_cell(42,3.2,safe(v))
     x+=47.75
-pdf.set_y(204)
+
+pdf.set_y(201)
 pdf.box('Who We Are',[
-    'Debashyaam Constructions Private Limited is an Odisha-based construction and infrastructure company delivering piling, foundation, industrial civil, road/drainage and project support services.',
+    'Debashyaam Constructions Private Limited is an Odisha-based construction and infrastructure company delivering piling, foundation, industrial civil, roads/drainage, boundary walls and building works.',
     'With Keshari Solutions and our group network, we also execute DG power, electrical, fire safety and CCTV scopes - giving clients one coordinated team from mobilisation to handover.',
-    'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com | rahuldhal800-a11y.github.io/debashyaam-website'
+    'Legacy strength: U.S. Enterprises (est. Nov 2020, Paradip, Odisha; Prop. Somanath Nayak) now forms part of the Debashyaam group civil/construction capability.',
+    'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com'
 ], fill=PALE, border=GOLD)
 
 pdf.subhead('Core Capability Snapshot')
@@ -260,25 +264,25 @@ y=pdf.get_y(); cards=[
 ]
 for i,(t,tx) in enumerate(cards):
     bx=10+i*64
-    pdf.set_fill_color(*LIGHT); pdf.set_draw_color(*LINE); pdf.rect(bx,y,61,28,'DF')
+    pdf.set_fill_color(*LIGHT); pdf.set_draw_color(*LINE); pdf.rect(bx,y,61,27,'DF')
     pdf.set_fill_color(*NAVY); pdf.rect(bx,y,61,6.5,'F')
     pdf.set_xy(bx+2,y+1.2); pdf.set_font('Helvetica','B',8.2); pdf.set_text_color(*WHITE); pdf.cell(57,4,safe(t))
-    pdf.set_xy(bx+2,y+8.5); pdf.set_font('Helvetica','',7.2); pdf.set_text_color(*DARK); pdf.multi_cell(57,3.7,safe(tx))
-pdf.set_y(y+31)
+    pdf.set_xy(bx+2,y+8.5); pdf.set_font('Helvetica','',7.1); pdf.set_text_color(*DARK); pdf.multi_cell(57,3.6,safe(tx))
+pdf.set_y(y+30)
+
+# PAGE 2 (clean)
+pdf.add_page()
+pdf.section('01','COMPANY OVERVIEW','Built for real site execution - with equipment, supervision, and one accountable team.')
+pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions, we also deliver electrical substations, DG supply/installation, fire safety, CCTV and building services.')
+pdf.body('We support EPC contractors, industrial units, developers, institutions and private owners. Our work includes projects associated with IOCL, Paradeep, NALCO and regional partners across Odisha.')
+
 for i,(k,v) in enumerate([('7+','Years Group Legacy'),('22+','Major Projects'),('15+','Machines/Assets'),('50+','Skilled Team')]):
     x=10+i*48.5
     pdf.set_fill_color(*NAVY); pdf.rect(x,pdf.get_y(),45.5,16,'F')
     pdf.set_xy(x,pdf.get_y()+1.5); pdf.set_font('Helvetica','B',13); pdf.set_text_color(255,220,120); pdf.cell(45.5,5,k,align='C')
     pdf.set_xy(x,pdf.get_y()+6.5); pdf.set_font('Helvetica','',7.0); pdf.set_text_color(235,238,242); pdf.cell(45.5,4,safe(v),align='C')
 pdf.ln(19)
-pdf.set_font('Helvetica','I',7.1); pdf.set_text_color(100,100,100)
-pdf.multi_cell(0,4,safe('Prepared for client, vendor and project enquiries. Final scope/rates/timelines are confirmed by written quotation or work order.'),align='C')
 
-# PAGE 2
-pdf.add_page()
-pdf.section('01','COMPANY OVERVIEW','Built for real site execution - with equipment, supervision, and one accountable team.')
-pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions, we also deliver electrical substations, DG supply/installation, fire safety, CCTV and building services.')
-pdf.body('We support EPC contractors, industrial units, developers, institutions and private owners. Our work includes projects associated with IOCL, Paradeep, NALCO and regional partners across Odisha.')
 pdf.subhead('Why Clients Choose Us')
 pdf.checklist([
     'Single-point civil + foundation + MEP coordination',
@@ -290,12 +294,13 @@ pdf.checklist([
     'GST/CIN/office details ready for vendor onboarding',
     'Odisha-focused response across key districts',
 ])
+
 pdf.two_col_boxes('Construction & Foundation',[
     'Rotary hydraulic piling & deep foundations',
     'Sheet piling (500 MT) & shoring support',
     'RCC buildings, industrial sheds & structures',
     'Roads, drains, culverts & site development',
-    'Excavation, backfilling & earthwork',
+    'Boundary wall, excavation & earthwork',
     'Equipment, transport & skilled manpower'
 ],'MEP, Power & Safety',[
     'DG set supply, installation & service (45-500 kVA)',
@@ -305,6 +310,7 @@ pdf.two_col_boxes('Construction & Foundation',[
     'Fire hydrant/sprinkler/safety systems',
     'CCTV, surveillance & maintenance support'
 ])
+
 pdf.subhead('Leadership / Key Contact')
 pdf.kv([
     ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
@@ -315,9 +321,59 @@ pdf.kv([
     ('Operational Hubs','Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'),
 ])
 
-# PAGE 3
+# PAGE 3 - U.S. ENTERPRISES LEGACY
 pdf.add_page()
-pdf.section('02','MACHINERY & EQUIPMENT','Declared fleet/resources available for construction, piling, transport and site support.')
+pdf.section('02','U.S. ENTERPRISES LEGACY (GROUP STRENGTH)','U.S. Enterprises details extracted from the submitted company profile and merged into Debashyaam group capability.')
+pdf.body('U.S. Enterprises (Proprietor: Somanath Nayak) is a Paradip, Odisha based civil execution firm established on 12th November 2020 under Government Registration Act. The firm has executed civil jobs including building works, roads, boundary walls, drainage and related industrial/project works. This legacy experience now strengthens Debashyaam Constructions and the group delivery network.')
+pdf.two_col_boxes('U.S. Enterprises - Core Services',[
+    'Bitumen road & maintenance works',
+    'RCC road & paver road works / repairing',
+    'Building works & maintenance',
+    'Boundary wall & drainage works',
+    'Manpower supply',
+    'Rental of construction equipment (DG, Crane, Farana, Excavator)',
+    'Project management services'
+],'U.S. Enterprises - Profile Details',[
+    'Firm: U.S. ENTERPRISES',
+    'Proprietor: Somanath Nayak',
+    'Established: 12 November 2020 (Govt. Registration Act)',
+    'Location: Paradip, Odisha, India',
+    'Address: 249, Patalipanka, Mahakalapada, Kendrapara, Odisha - 754141',
+    'Registered office: Udayabat, Sriram Nagar, Paradip, Jagatsinghpur - 754142',
+    'Contact: Somanath Nayak / Ullas Chandra Barik - 9938471028, 7325842627'
+])
+
+pdf.subhead('Recent / Representative Work Evidence (from U.S. Enterprises records)')
+pdf.bullets([
+    'Civil works executed across building, road, boundary wall and drainage scopes for industrial/project requirements (as per U.S. Enterprises profile).',
+    'Purchase Order reference in submitted profile: KMV Projects Ltd. PO No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), project/delivery Paradeep, Odisha - included as supporting business document evidence.',
+    'Financial/registration pages (balance sheet, trading/P&L, bank/contact details) were present in the submitted U.S. Enterprises PDF; detailed figures available on request during formal vendor/commercial review.'
+], size=8.0)
+
+pdf.subhead('Project Work Visuals (Road / Boundary Wall / G+4 Residential)')
+imgs=[
+    ('project-road-construction.jpg','Road construction / paver work'),
+    ('project-boundary-wall.jpg','Boundary wall / masonry work'),
+    ('project-g4-residential.jpg','G+4 residential building construction'),
+    ('piling-rig-reinforcement.jpg','Piling & reinforcement work'),
+    ('rcc-building-site.jpg','RCC building/site work'),
+    ('road-paver-works.jpg','Road & paver execution'),
+]
+y=pdf.get_y(); w=60; h=36; gap=5
+for idx,(img,cap) in enumerate(imgs):
+    row=idx//3; col=idx%3
+    x=10+col*(w+gap); yy=y+row*(h+8)
+    if yy > 230:
+        pdf.add_page(); pdf.section('02B','PROJECT VISUALS (CONT.)','')
+        y=pdf.get_y(); row=0; yy=y
+    pdf.image_fit(img,x,yy,w,h,cap)
+pdf.set_y(y+2*(h+8)+2)
+pdf.set_font('Helvetica','I',7.0); pdf.set_text_color(95,95,95)
+pdf.multi_cell(0,3.8,safe('Project visual note: road/boundary/residential reference images are representative licensed photos used for presentation where specific client-site photos are unavailable; Debashyaam/U.S. Enterprises actual site photos can be shared during project discussion.'))
+
+# PAGE 4 - MACHINERY
+pdf.add_page()
+pdf.section('03','MACHINERY & EQUIPMENT','Declared fleet/resources available for construction, piling, transport and site support.')
 pdf.equipment_table()
 pdf.subhead('Visual Equipment Reference')
 items=[
@@ -331,12 +387,10 @@ for idx,(img,cap) in enumerate(items):
     x=10+col*(cell_w+gap); yy=y+row*(cell_h+8)
     pdf.image_fit(img,x,yy,cell_w,cell_h,cap)
 pdf.set_y(y+3*(cell_h+8)+2)
-pdf.set_font('Helvetica','I',7.2); pdf.set_text_color(95,95,95)
-pdf.multi_cell(0,4,safe('Note: Real company/project photos are used where available. Remaining images are representative references for equipment type; exact make/model may vary by deployment.'))
 
-# PAGE 4 - ALL EQUIPMENT PHOTO CATALOG
+# PAGE 5 - EQUIPMENT CATALOG
 pdf.add_page()
-pdf.section('03','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet item shown below for quick visual reference.')
+pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet item shown below for quick visual reference.')
 catalog=[
     ('piling-rig-reinforcement.jpg','Mait 180 / Rotary Piling Rig','Qty: 1 (project/reference photo)'),
     ('equip-piling-rig.jpg','SR 40 SOILEMAC Rig','Qty: 1 (representative)'),
@@ -354,30 +408,11 @@ catalog=[
     ('equip-concrete-pump.jpg','Concrete Pump / Placement Support','Project basis (representative)'),
     ('equip-roller.jpg','Roller / Compaction Support','Project basis (representative)'),
 ]
-y=pdf.get_y(); cw=60; ch=30; gapx=5; gapy=12
-for idx,(img,title,sub) in enumerate(catalog):
-    row=idx//3; col=idx%3
-    x=10+col*(cw+gapx); yy=y+row*(ch+gapy)
-    if yy>245:
-        pdf.add_page(); pdf.section('03','COMPLETE EQUIPMENT PHOTO CATALOG (CONT.)','')
-        y=pdf.get_y(); row=0; col=idx%3; yy=y
-        # recompute row from reset
-    # compute position based on current page start
-    # easier: use fresh layout
-    pass
-
-# redraw catalog properly
-pdf.set_y(y)
-start_y=pdf.get_y()
-# We'll do a simple loop placing rows and creating new page when needed
-pdf.set_y(start_y)
-cur_y=start_y
-col=0
-row_h=43
+cur_y=pdf.get_y(); col=0; cw=60; ch=30; gapx=5; row_h=43
 for idx,(img,title,sub) in enumerate(catalog):
     if col==0 and cur_y+row_h>272:
         pdf.add_page()
-        pdf.section('03B','COMPLETE EQUIPMENT PHOTO CATALOG (CONT.)','')
+        pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG (CONT.)','')
         cur_y=pdf.get_y()
     x=10+col*(cw+gapx)
     pdf.image_fit(img,x,cur_y,cw,ch)
@@ -389,15 +424,13 @@ for idx,(img,title,sub) in enumerate(catalog):
     pdf.multi_cell(cw,2.8,safe(sub),align='C')
     col+=1
     if col>=3:
-        col=0
-        cur_y += row_h
-if col!=0:
-    cur_y += row_h
+        col=0; cur_y += row_h
+if col!=0: cur_y += row_h
 pdf.set_y(cur_y+1)
 
-# PAGE 5
+# PAGE 6
 pdf.add_page()
-pdf.section('04','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
+pdf.section('05','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
 pdf.subhead('Selected / Representative Work Areas')
 pdf.bullets([
     'Industrial and infrastructure support works around Paradeep/IOCL-area and Odisha project corridors (project-based).',
@@ -408,12 +441,12 @@ pdf.bullets([
 ])
 pdf.subhead('Project Visuals')
 imgs=[
+    ('project-road-construction.jpg','Road construction work'),
+    ('project-boundary-wall.jpg','Boundary wall work'),
+    ('project-g4-residential.jpg','G+4 residential building'),
     ('piling-rig-reinforcement.jpg','Piling & reinforcement'),
     ('equip-crane.jpg','Crane operations'),
     ('mep-dg-substation.jpg','DG / substation'),
-    ('road-paver-works.jpg','Road / paver work'),
-    ('piling-rebar-yard.jpg','Rebar / site prep'),
-    ('rcc-building-site.jpg','RCC building work'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
@@ -429,9 +462,9 @@ pdf.box('DG Set Supply / Old DG Buy-Back / Upgrade (Keshari Solutions)',[
     'Buyback value, warranty, GST, transport, installation scope and payment schedule are confirmed only in the final written quotation/work order.'
 ], fill=(250,248,242), border=GOLD)
 
-# PAGE 6
+# PAGE 7
 pdf.add_page()
-pdf.section('05','COMMERCIAL PROCESS & CONTACT','Quick response for site visits, quotations and DG upgrade enquiries.')
+pdf.section('06','COMMERCIAL PROCESS & CONTACT','Quick response for site visits, quotations and DG upgrade enquiries.')
 pdf.two_col_boxes('How to Start a Project',[
     'Share project location, scope and timeline.',
     'Send drawings/BOQ/photos if available.',
