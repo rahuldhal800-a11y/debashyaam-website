@@ -282,34 +282,45 @@ footer a:hover{color:#f1c40f}
 .tc-body ul{margin:10px 0 0;padding-left:18px}
 .tc-body li{margin:6px 0}
 
-/* DG 3D Showcase */
-.dg-showcase{background:linear-gradient(180deg,#0f2342 0%,#16345f 45%,#f6f8fb 45.1%,#f6f8fb 100%);padding:72px 0 64px;overflow:hidden}
+/* DG 3D Showcase - Working 3D carousel */
+.dg-showcase{background:linear-gradient(180deg,#0f2342 0%,#16345f 45%,#f6f8fb 45.1%,#f6f8fb 100%);padding:72px 0 64px;overflow:visible}
 .dg-showcase .section-kicker{color:#f4d67a}
 .dg-showcase h2{color:#fff}
 .dg-showcase .lead{color:#dbe7f8}
-.dg3d-stage{position:relative;max-width:1100px;margin:14px auto 0;perspective:1400px;perspective-origin:50% 45%;height:540px;touch-action:pan-y;user-select:none}
-.dg3d-ring{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.dg3d-card{position:absolute;left:50%;top:20px;width:min(420px,88vw);background:#fff;border-radius:22px;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.8,.2,1), opacity .55s ease, filter .55s ease;cursor:grab;backface-visibility:hidden}
+.dg-stage-wrap{position:relative;max-width:1100px;margin:14px auto 0;overflow:visible;user-select:none;height:560px}
+.dg3d-ring{position:relative;width:100%;height:100%;transform-style:preserve-3d;perspective:1200px;perspective-origin:50% 50%}
+.dg3d-card{position:absolute;left:50%;top:50%;width:min(400px,88vw);background:#fff;border-radius:22px;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform-style:preserve-3d;cursor:grab;backface-visibility:hidden;opacity:1;visibility:visible;filter:none}
 .dg3d-card:active{cursor:grabbing}
-.dg3d-card img{width:100%;height:280px;object-fit:cover;display:block;background:linear-gradient(135deg,#dfe8f3,#f4f7fb);pointer-events:none}
+.dg3d-card img{width:100%;height:260px;object-fit:cover;display:block;background:#f0f4f8;pointer-events:none}
 .dg3d-card .dg3d-body{padding:18px 18px 16px}
 .dg3d-kva{display:inline-block;background:#fff6d8;color:#8a5a00;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #f0dea8;margin-bottom:10px}
-.dg3d-card h3{margin:0 0 6px;font-size:24px;color:var(--navy);line-height:1.15}
+.dg3d-card h3{margin:0 0 6px;font-size:22px;color:var(--navy);line-height:1.15}
 .dg3d-card p{margin:0;color:#54657a;font-size:14px;line-height:1.55}
 .dg3d-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .dg3d-specs span{font-size:11px;font-weight:800;color:var(--navy);background:#eef4fb;border:1px solid #d9e6f5;padding:5px 8px;border-radius:8px}
-.dg3d-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.dg3d-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
 .dg3d-btn{width:52px;height:52px;border-radius:16px;border:1px solid #cfdced;background:#fff;color:var(--navy);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(16,42,79,.08);transition:.2s}
 .dg3d-btn:hover{transform:translateY(-2px);background:#f7fbff}
-.dg3d-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dg3d-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .dg3d-dot{width:10px;height:10px;border-radius:50%;border:0;background:#bfd0e6;cursor:pointer;padding:0;transition:.25s}
 .dg3d-dot.active{width:28px;border-radius:999px;background:var(--gold)}
 .dg3d-hint{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px;color:#6a7a8f;font-size:12px;font-weight:700;letter-spacing:.3px}
 .dg3d-hint .pill{background:#fff}
-.dg3d-badge360{position:absolute;right:12px;top:12px;z-index:5;background:rgba(16,42,79,.88);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
 
-/* DG 3D fallback: ensure stage always visible even if reveal JS delays */
-.dg3d-stage{opacity:1 !important;visibility:visible !important}
+@media (max-width:720px){
+  .dg-showcase{padding:52px 0 48px}
+  .dg-stage-wrap{height:420px}
+  .dg3d-card{width:86vw;min-width:86vw;max-width:340px}
+  .dg3d-card img{height:220px}
+  .dg3d-controls{gap:10px;margin-top:6px}
+  .dg3d-btn{width:46px;height:46px}
+  .dg3d-hint{flex-wrap:wrap;font-size:11px}
+}
+
+@media (max-width:420px){
+  .dg3d-card{width:82vw;min-width:82vw;max-width:300px}
+  .dg3d-card img{height:190px}
+}
 
 /* DG page */
 .dg-page-hero{background:linear-gradient(120deg,rgba(10,25,52,.90),rgba(18,43,82,.68)),url('../assets/images/webp/mep-dg-substation-medium.webp') center/cover no-repeat}

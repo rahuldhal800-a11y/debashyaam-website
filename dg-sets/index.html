@@ -60,23 +60,22 @@
       <h2 class="reveal">Explore our DG range.</h2>
       <p class="lead reveal">Drag or swipe to rotate the showcase. Tap an arrow to browse each capacity.</p>
 
-      <div class="dg3d-stage" id="dg3dStage" aria-label="Interactive 3D DG showcase">
-        <div class="dg3d-badge360">DRAG / SWIPE</div>
+      <div class="dg-stage-wrap reveal" id="dgStageWrap" aria-label="Interactive 3D DG showcase">
         <div class="dg3d-ring" id="dg3dRing">
           <article class="dg3d-card">
-            <img src="../assets/images/mep-dg-substation.jpg" alt="Kirloskar silent diesel generator set" loading="lazy" draggable="false"/>
+            <img src="../assets/images/mep-dg-substation.jpg" alt="Compact silent DG set 45–82 kVA" loading="lazy" draggable="false"/>
             <div class="dg3d-body"><span class="dg3d-kva">45–82 kVA</span><h3>Compact Silent DG</h3><p>Silent canopy backup for sites, offices, shops and clinics where reliable start-up matters.</p><div class="dg3d-specs"><span>Silent canopy</span><span>AMF ready</span><span>Site / office</span></div></div>
           </article>
           <article class="dg3d-card">
-            <img src="../assets/images/mep-dg-substation.jpg" alt="SDMO diesel generator set" loading="lazy" draggable="false"/>
+            <img src="../assets/images/mep-dg-substation.jpg" alt="Mid-range DG set 100–160 kVA" loading="lazy" draggable="false"/>
             <div class="dg3d-body"><span class="dg3d-kva">100–160 kVA</span><h3>Mid-Range Power</h3><p>For construction sites, commercial buildings and continuous project operations.</p><div class="dg3d-specs"><span>CPCB IV+ options</span><span>Fuel efficient</span><span>Service support</span></div></div>
           </article>
           <article class="dg3d-card">
-            <img src="../assets/images/mep-dg-substation.jpg" alt="Caterpillar Olympian diesel generator set" loading="lazy" draggable="false"/>
+            <img src="../assets/images/mep-dg-substation.jpg" alt="Industrial DG set 200–320 kVA" loading="lazy" draggable="false"/>
             <div class="dg3d-body"><span class="dg3d-kva">200–320 kVA</span><h3>Industrial Workhorse</h3><p>Handles plant loads, multi-floor buildings and demanding infrastructure sites.</p><div class="dg3d-specs"><span>Heavy duty</span><span>Panel integration</span><span>24x7 backup</span></div></div>
           </article>
           <article class="dg3d-card">
-            <img src="../assets/images/mep-dg-substation.jpg" alt="Caterpillar industrial diesel generators" loading="lazy" draggable="false"/>
+            <img src="../assets/images/mep-dg-substation.jpg" alt="High-capacity DG set 350–625 kVA" loading="lazy" draggable="false"/>
             <div class="dg3d-body"><span class="dg3d-kva">350–625 kVA</span><h3>High-Capacity DG</h3><p>For large industrial, township and infrastructure power requirements with serious headroom.</p><div class="dg3d-specs"><span>High capacity</span><span>Industrial grade</span><span>Turnkey install</span></div></div>
           </article>
           <article class="dg3d-card">
@@ -260,48 +259,58 @@
     })();
 
     (function(){
-      const stage = document.getElementById('dg3dStage');
       const ring = document.getElementById('dg3dRing');
-      if(!stage || !ring) return;
+      if(!ring) return;
       const cards = Array.from(ring.querySelectorAll('.dg3d-card'));
       const dotsWrap = document.getElementById('dgDots');
       const prev = document.getElementById('dgPrev');
       const next = document.getElementById('dgNext');
       const total = cards.length;
       let index = 0, auto=null, dragging=false, startX=0, dragDelta=0, pointerId=null;
-      function radius(){ return Math.min(460, Math.max(220, stage.clientWidth * 0.35)); }
       const mobile = () => window.matchMedia ? window.matchMedia('(max-width: 720px)').matches : (window.innerWidth <= 720);
+      function radius(){ const rw = ring.clientWidth || window.innerWidth; return Math.min(420, Math.max(200, rw * 0.42)); }
       function layout(){
         if(mobile()){
-          ring.style.transform=''; cards.forEach((card)=>{ card.style.transform=''; card.style.zIndex=''; card.style.opacity=''; card.style.filter=''; card.style.pointerEvents=''; });
+          ring.style.transform = '';
+          cards.forEach((card) => {
+            card.style.transform = '';
+            card.style.zIndex = '';
+            card.style.opacity = '1';
+            card.style.filter = '';
+            card.style.pointerEvents = 'auto';
+          });
           if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,i)=>d.classList.toggle('active', i===index));
           return;
         }
         const step = 360 / total; const r = radius();
         cards.forEach((card,i)=>{
-          const angle=(i-index)*step; const norm=((angle%360)+540)%360-180; const abs=Math.abs(norm); const depth=Math.cos(norm*Math.PI/180); const visible=abs<120;
-          card.style.transform=`translateX(-50%) translateZ(${ -r + depth * r }px) rotateY(${norm}deg) translateZ(${r}px)`;
-          card.style.zIndex=String(100-Math.round(abs));
-          card.style.opacity=visible?String(0.38+Math.max(0,depth)*0.72):'0';
-          card.style.filter=abs<8?'none':`saturate(${0.7+Math.max(0,depth)*0.3}) brightness(${0.72+Math.max(0,depth)*0.32})`;
-          card.style.pointerEvents=visible?'auto':'none';
+          const angle = (i - index) * step;
+          const norm = ((angle + 180) % 360 + 360) % 360 - 180;
+          const abs = Math.abs(norm);
+          const visible = abs <= 90;
+          const depth = Math.max(0, Math.cos(norm * Math.PI / 180));
+          card.style.transform = `translateX(-50%) rotateY(${angle}deg) translateZ(${r}px)`;
+          card.style.zIndex = String(100 - Math.round(abs));
+          card.style.opacity = visible ? String(0.5 + depth * 0.5) : '0';
+          card.style.filter = abs < 10 ? 'none' : `saturate(${0.6 + depth * 0.4}) brightness(${0.7 + depth * 0.3})`;
+          card.style.pointerEvents = visible ? 'auto' : 'none';
         });
         if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,i)=>d.classList.toggle('active', i===index));
       }
-      function goTo(i){ index=(i%total+total)%total; if(mobile()){ const card=cards[index]; if(card){ const left = card.offsetLeft - (ring.clientWidth - card.clientWidth)/2; try { ring.scrollTo({left:left, behavior:'smooth'}); } catch(err) { ring.scrollLeft = left; } } if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,ii)=>{ d.classList.toggle('active', ii===index); }); } else { layout(); } }
-      function stepNext(){ goTo(index+1); } function stepPrev(){ goTo(index-1); }
-      function startAuto(){ stopAuto(); if(mobile()) return; auto=setInterval(stepNext,3200); }
-      function stopAuto(){ if(auto){ clearInterval(auto); auto=null; } }
-      if(dotsWrap){ dotsWrap.innerHTML=''; cards.forEach((_,i)=>{ const b=document.createElement('button'); b.className='dg3d-dot'+(i===0?' active':''); b.type='button'; b.setAttribute('aria-label','Show DG '+(i+1)); b.addEventListener('click',()=>{goTo(i); startAuto();}); dotsWrap.appendChild(b); }); }
-      prev && prev.addEventListener('click', ()=>{ stepPrev(); startAuto(); });
-      next && next.addEventListener('click', ()=>{ stepNext(); startAuto(); });
-      stage.addEventListener('pointerdown', (e)=>{ if(mobile()) return; if(e.target.closest('.dg3d-btn')||e.target.closest('.dg3d-dot')) return; dragging=true; startX=e.clientX; dragDelta=0; pointerId=e.pointerId; stage.setPointerCapture(e.pointerId); stopAuto(); });
-      stage.addEventListener('pointermove', (e)=>{ if(!dragging || mobile()) return; dragDelta=e.clientX-startX; });
-      function endDrag(e){ if(!dragging) return; dragging=false; if(pointerId!==null && stage.hasPointerCapture(pointerId)) stage.releasePointerCapture(pointerId); const t=40; if(dragDelta>t) stepPrev(); else if(dragDelta<-t) stepNext(); dragDelta=0; pointerId=null; startAuto(); }
-      stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag); stage.addEventListener('pointerleave', (e)=>{ if(dragging) endDrag(e); });
-      stage.addEventListener('mouseenter', ()=>{ if(!mobile()) stopAuto(); }); stage.addEventListener('mouseleave', ()=>{ if(!dragging && !mobile()) startAuto(); });
-      ring.addEventListener('scroll', ()=>{ if(!mobile()) return; const mid=ring.scrollLeft + ring.clientWidth*0.35; let nearest=0,best=Infinity; cards.forEach((card,i)=>{ const d=Math.abs(card.offsetLeft-mid); if(d<best){best=d; nearest=i;} }); if(nearest!==index){ index=nearest; if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,i)=>d.classList.toggle('active', i===index)); } }, {passive:true});
-      window.addEventListener('resize', ()=>{ layout(); if(mobile()) stopAuto(); else if(!auto) startAuto(); }); try { layout(); startAuto(); } catch(e) { /* no-op */ }
+      function goTo(i){ index = ((i % total) + total) % total; if(mobile()){ const card = cards[index]; if(card){ const left = card.offsetLeft - (ring.clientWidth - card.clientWidth) / 2; try { ring.scrollTo({left:left, behavior:'smooth'}); } catch(err) { ring.scrollLeft = left; } } if(dotsWrap) dotsWrap.querySelectorAll('.dg3d-dot').forEach((d,ii)=>{ d.classList.toggle('active', ii===index); }); } else { layout(); } }
+      function stepNext(){ goTo(index + 1); } function stepPrev(){ goTo(index - 1); }
+      function startAuto(){ stopAuto(); if(mobile()) return; auto = setInterval(stepNext, 3500); }
+      function stopAuto(){ if(auto){ clearInterval(auto); auto = null; } }
+      if(dotsWrap){ dotsWrap.innerHTML = ''; cards.forEach((_,i)=>{ const b = document.createElement('button'); b.className = 'dg3d-dot' + (i===0 ? ' active' : ''); b.type = 'button'; b.setAttribute('aria-label', 'Show DG ' + (i+1)); b.addEventListener('click', () => { goTo(i); startAuto(); }); dotsWrap.appendChild(b); }); }
+      prev && prev.addEventListener('click', () => { stepPrev(); startAuto(); });
+      next && next.addEventListener('click', () => { stepNext(); startAuto(); });
+      ring.addEventListener('pointerdown', (e) => { if(mobile()) return; if(e.target.closest('.dg3d-btn') || e.target.closest('.dg3d-dot')) return; dragging = true; startX = e.clientX; dragDelta = 0; pointerId = e.pointerId; ring.setPointerCapture(e.pointerId); stopAuto(); });
+      ring.addEventListener('pointermove', (e) => { if(!dragging || mobile()) return; dragDelta = e.clientX - startX; });
+      function endDrag(e){ if(!dragging) return; dragging = false; if(pointerId !== null && ring.hasPointerCapture(pointerId)) ring.releasePointerCapture(pointerId); const t = 50; if(dragDelta > t) stepPrev(); else if(dragDelta < -t) stepNext(); dragDelta = 0; pointerId = null; startAuto(); }
+      ring.addEventListener('pointerup', endDrag); ring.addEventListener('pointercancel', endDrag); ring.addEventListener('pointerleave', (e) => { if(dragging) endDrag(e); });
+      ring.addEventListener('mouseenter', () => { if(!mobile()) stopAuto(); }); ring.addEventListener('mouseleave', () => { if(!dragging && !mobile()) startAuto(); });
+      window.addEventListener('resize', () => { layout(); if(mobile()) stopAuto(); else if(!auto) startAuto(); });
+      setTimeout(() => { layout(); startAuto(); }, 100);
     })();
   </script>
   <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
