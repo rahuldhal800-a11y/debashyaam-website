@@ -1,10 +1,12 @@
 from fpdf import FPDF
 from pathlib import Path
+from PIL import Image
 import shutil
 
 BASE = Path(__file__).resolve().parent
 IMG = BASE/'assets/images'
-OPT = Path('/data/data/com.termux/files/home/.cache/profile_pdf')
+OPT = Path('/tmp/debashyaam_pdf_cache')
+OPT.mkdir(parents=True, exist_ok=True)
 OUT = BASE/'Debashyaam_Constructions_Keshari_Solutions_Company_Profile_FINAL.pdf'
 DOCS = BASE/'assets/docs'
 DOCS.mkdir(parents=True, exist_ok=True)
@@ -13,10 +15,17 @@ NAVY=(16,38,76); STEEL=(39,76,119); GOLD=(184,134,11); GOLD2=(242,199,110)
 DARK=(34,40,48); MUTED=(88,96,108); WHITE=(255,255,255); LIGHT=(246,248,251); LINE=(214,221,230); PALE=(251,249,244)
 
 def I(name):
-    p = OPT/name
-    if p.exists(): return str(p)
-    p = IMG/name
-    return str(p) if p.exists() else None
+    src = IMG/name
+    if not src.exists():
+        return None
+    cached = OPT/(name.rsplit('.', 1)[0] + '.jpg')
+    if not cached.exists() or cached.stat().st_mtime < src.stat().st_mtime:
+        im = Image.open(src).convert('RGB')
+        max_w = 640
+        if im.width > max_w:
+            im = im.resize((max_w, int(im.height * max_w / im.width)), Image.Resampling.LANCZOS)
+        im.save(cached, 'JPEG', quality=72, optimize=True)
+    return str(cached)
 
 def safe(txt):
     repl = {'\u2014':' - ','\u2013':' - ','\u2019':"'",'\u2018':"'",'\u201c':'"','\u201d':'"','\u2022':'-','\u00a0':' ','\u20b9':'Rs. ','\u2713':'v','\u2714':'v','&':'&'}
@@ -238,7 +247,7 @@ pdf.image_fit('hero-piling-site.jpg',10,113,124,66,'Indian site: rotary piling r
 pdf.image_fit('dg-kirloskar-3000kva.jpg',137,113,63,31,'Kirloskar 15-3000 kVA / substation')
 pdf.image_fit('solar-street-light.jpg',137,148,63,31,'LED Solar Street Light / PV')
 
-facts=[('CIN','U43299OD2025PTC051815'),('GSTIN / PAN','21AAMCD2723J1ZU / AAMCD2723J'),('Incorporated','19 Dec 2025 (MCA Odisha)'),('GST Effective','24 Dec 2025 (Regular)'),('Turnover','Project-based; detailed figures available on formal vendor review'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
+facts=[('CIN','U43299OD2025PTC051815'),('GSTIN / PAN','21AAMCD2723J1ZU / AAMCD2723J'),('Incorporated','19 Dec 2025 (MCA Odisha)'),('GST Effective','24 Dec 2025 (Regular)')]
 x=10
 for k,v in facts:
     pdf.set_fill_color(248,250,252); pdf.set_draw_color(*LINE); pdf.rect(x,183,46.25,14,'DF')
@@ -274,12 +283,13 @@ pdf.section('01','COMPANY OVERVIEW','Built for real site execution - with equipm
 pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions (est. 2015), we also deliver electrical substations, Kirloskar CPCB IV+ & Optiprime DG sets (15-3000 kVA), solar PV/street lighting, fire safety, CCTV and building services.')
 pdf.body('Through founding firm U.S. Enterprises (est. 2020) and group networks, our executed track record spans IOCL Paradip, L&T Construction (Jajpur), IFFCO Paradip, Adani Wilmar, Coromandel (PPL), KMV Projects Ltd, AM/NS India R&R Colony, ESSAR Projects, Simplex Infrastructures and Punj Lloyd.')
 
+y0=pdf.get_y()
 for i,(k,v) in enumerate([('7+','Years Group Legacy'),('22+','Major Projects'),('15+','Machinery Categories'),('50+','Skilled Team')]):
     x=10+i*48.5
-    pdf.set_fill_color(*NAVY); pdf.rect(x,pdf.get_y(),45.5,16,'F')
-    pdf.set_xy(x,pdf.get_y()+1.5); pdf.set_font('Helvetica','B',13); pdf.set_text_color(255,220,120); pdf.cell(45.5,5,k,align='C')
-    pdf.set_xy(x,pdf.get_y()+6.5); pdf.set_font('Helvetica','',7.0); pdf.set_text_color(235,238,242); pdf.cell(45.5,4,safe(v),align='C')
-pdf.ln(19)
+    pdf.set_fill_color(*NAVY); pdf.rect(x,y0,45.5,14,'F')
+    pdf.set_xy(x,y0+1.5); pdf.set_font('Helvetica','B',13); pdf.set_text_color(255,220,120); pdf.cell(45.5,5,k,align='C')
+    pdf.set_xy(x,y0+7.2); pdf.set_font('Helvetica','',7.0); pdf.set_text_color(235,238,242); pdf.cell(45.5,4,safe(v),align='C')
+pdf.set_y(y0+17)
 
 pdf.subhead('Why Clients Choose Us')
 pdf.checklist([
@@ -309,10 +319,26 @@ pdf.two_col_boxes('Construction & Foundation',[
     'CCTV, industrial/marine heaters & welding'
 ])
 
-pdf.subhead('Leadership / Key Contact')
+pdf.subhead('Board of Directors (Leadership)')
+if pdf.get_y() > 235: pdf.add_page()
+y_dir = pdf.get_y()
+dirs = [
+    ('director-biplab.jpg', 'Biplab Keshari Parida', 'Director  |  +91 79784 94929', 'Leads Debashyaam Constructions Pvt. Ltd. civil operations, tendering, and Keshari Solutions power/solar delivery.'),
+    ('director-ullas.jpg', 'Ullas Chandra Barik', 'Director  |  +91 73258 42627', 'Directs site planning, execution mobilization and industrial contractor coordination across Odisha.'),
+]
+for i, (img_name, dname, drole, ddesc) in enumerate(dirs):
+    bx = 10 + i * 97
+    pdf.set_fill_color(*LIGHT); pdf.set_draw_color(*LINE); pdf.rect(bx, y_dir, 93, 30, 'DF')
+    pdf.image_fit(img_name, bx + 2.5, y_dir + 2.5, 20, 25)
+    pdf.set_xy(bx + 25, y_dir + 3.0); pdf.set_font('Helvetica', 'B', 9.0); pdf.set_text_color(*NAVY); pdf.cell(65, 4.5, safe(dname))
+    pdf.set_xy(bx + 25, y_dir + 8.0); pdf.set_font('Helvetica', 'B', 7.3); pdf.set_text_color(*GOLD); pdf.cell(65, 3.8, safe(drole))
+    pdf.set_xy(bx + 25, y_dir + 12.8); pdf.set_font('Helvetica', '', 7.0); pdf.set_text_color(*DARK); pdf.multi_cell(65, 3.5, safe(ddesc))
+pdf.set_y(y_dir + 33)
+
+pdf.subhead('Key Contact & Registration')
 pdf.kv([
     ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
-    ('Board of Directors','Bishnu Prasad Lenka (DIN: 11439881), Biplab Keshari Parida, Ullas Chandra Barik, Somanatha Nayak'),
+    ('Board of Directors','Biplab Keshari Parida (Director), Ullas Chandra Barik (Director)'),
     ('Registered Entity','Debashyaam Constructions Private Limited (CIN: U43299OD2025PTC051815 | PAN: AAMCD2723J | TAN: BBND04959D)'),
     ('GSTIN','21AAMCD2723J1ZU (Regular, effective 24 Dec 2025) | Keshari Solutions GSTIN: 21CEAPPO661J1ZS'),
     ('Turnover','Project-based; audited/legacy turnover figures available on formal vendor/commercial review'),
@@ -331,7 +357,7 @@ pdf.kv([
     ('Group GSTINs','U.S. Enterprises: 21BTBPN3333C1ZF (PAN: BTBPN3333C)  |  Keshari Solutions: 21CEAPPO661J1ZS'),
     ('Work Order Evidence','KMV Projects Ltd. (PO2500006061/6052/6320, WO2500001859); Pradeep Mining / AM/NS R&R Colony; BMC / IOCL TS WO-14'),
     ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
-    ('Director DIN','Bishnu Prasad Lenka (DIN: 11439881)'),
+    ('Directors','Biplab Keshari Parida  |  Ullas Chandra Barik'),
     ('Group Network','Debashyaam Constructions Pvt. Ltd. | U.S. Enterprises (Legacy Civil, est. 2020) | Keshari Solutions (MEP, est. 2015)'),
 ])
 pdf.body('All statutory documents (MCA Certificate of Incorporation, DIN Approval, GST REG-06 certificates, work orders, and financial statements) are available for verification during formal vendor onboarding or commercial discussion.', size=8.2)
