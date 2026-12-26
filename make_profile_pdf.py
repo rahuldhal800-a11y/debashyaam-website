@@ -235,8 +235,8 @@ pdf.set_font('Helvetica','',9.0); pdf.set_text_color(*MUTED)
 pdf.cell(0,5,safe('Construction, Foundation, Industrial Civil, Power Backup & MEP Services across Odisha'),align='C',new_x='LMARGIN',new_y='NEXT')
 
 pdf.image_fit('hero-piling-site.jpg',10,113,124,66,'Indian site: rotary piling rig and reinforcement cage fabrication.')
-pdf.image_fit('dg-highcap-500kva.jpg',137,113,63,31,'DG / substation setup')
-pdf.image_fit('rcc-building-site.jpg',137,148,63,31,'Indian RCC building work')
+pdf.image_fit('dg-kirloskar-3000kva.jpg',137,113,63,31,'Kirloskar 15-3000 kVA / substation')
+pdf.image_fit('solar-street-light.jpg',137,148,63,31,'LED Solar Street Light / PV')
 
 facts=[('CIN','U43299OD2025PTC051815'),('GSTIN / PAN','21AAMCD2723J1ZU / AAMCD2723J'),('Incorporated','19 Dec 2025 (MCA Odisha)'),('GST Effective','24 Dec 2025 (Regular)'),('Turnover','Project-based; detailed figures available on formal vendor review'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
 x=10
@@ -249,7 +249,7 @@ for k,v in facts:
 pdf.set_y(201)
 pdf.box('Who We Are',[
     'Debashyaam Constructions Private Limited is an Odisha-based construction and infrastructure company delivering piling, foundation, industrial civil, roads/drainage, boundary walls and building works.',
-    'With Keshari Solutions (est. Aug 2015, Bhubaneswar) we execute 11 kV electrical, DG sets, solar PV, fire safety and CCTV scopes - giving clients one coordinated team from mobilisation to handover.',
+    'With Keshari Solutions (est. Aug 2015, Bhubaneswar) we execute 11 kV electrical, Kirloskar DG sets (15-3000 kVA), solar PV & street lights, fire safety and CCTV scopes - giving clients one coordinated team.',
     'Legacy civil strength: U.S. Enterprises (est. 12 Nov 2020, Paradip, Odisha; Prop. Somanath Nayak) is the group founding civil firm executed across IOCL, L&T, Adani Wilmar, IFFCO and Coromandel works.',
     'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com'
 ], fill=PALE, border=GOLD)
@@ -258,7 +258,7 @@ pdf.subhead('Core Capability Snapshot')
 y=pdf.get_y(); cards=[
     ('Foundation & Piling','Rotary hydraulic piling, DMC, sheet piling, reinforcement and excavation support for demanding soil/site conditions.'),
     ('Civil Construction','RCC buildings, industrial sheds, roads, drains, paver work, boundary walls and site development.'),
-    ('Power & MEP','DG sets (45-500 kVA CPCB IV+), 11 kV substations, solar PV, fire hydrants, CCTV and industrial heaters.'),
+    ('Power & Solar (Keshari)','Kirloskar DG sets only (15-3000 kVA CPCB IV+/Optiprime), LED solar street lights, rooftop/ground solar PV, 11 kV & fire.'),
 ]
 for i,(t,tx) in enumerate(cards):
     bx=10+i*64
@@ -271,7 +271,7 @@ pdf.set_y(y+30)
 # PAGE 2 (clean)
 pdf.add_page()
 pdf.section('01','COMPANY OVERVIEW','Built for real site execution - with equipment, supervision, and one accountable team.')
-pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions (est. 2015), we also deliver electrical substations, Kirloskar CPCB IV+ DG sets, solar systems, fire safety, CCTV and building services.')
+pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions (est. 2015), we also deliver electrical substations, Kirloskar CPCB IV+ & Optiprime DG sets (15-3000 kVA), solar PV/street lighting, fire safety, CCTV and building services.')
 pdf.body('Through founding firm U.S. Enterprises (est. 2020) and group networks, our executed track record spans IOCL Paradip, L&T Construction (Jajpur), IFFCO Paradip, Adani Wilmar, Coromandel (PPL), KMV Projects Ltd, AM/NS India R&R Colony, ESSAR Projects, Simplex Infrastructures and Punj Lloyd.')
 
 for i,(k,v) in enumerate([('7+','Years Group Legacy'),('22+','Major Projects'),('15+','Machinery Categories'),('50+','Skilled Team')]):
@@ -288,7 +288,7 @@ pdf.checklist([
     'Experienced operators and practical site supervision',
     'Industrial/EPC site readiness and safety focus',
     'Clear communication and accountable delivery',
-    'DG sell-old / buy-new upgrade support',
+    'Kirloskar old-DG sell / buy-new upgrade support',
     'GST/CIN/office details ready for vendor onboarding',
     'Odisha-focused response across key districts',
 ])
@@ -300,13 +300,13 @@ pdf.two_col_boxes('Construction & Foundation',[
     'Roads, drains, culverts & site development',
     'Boundary wall, excavation & earthwork',
     'Equipment, transport & skilled manpower'
-],'MEP, Power & Safety (Keshari Solutions)',[
-    'DG set supply, installation & service (45-500 kVA)',
-    'Old DG sell / buyback / upgrade support',
-    '11 kV / HT-LT electrical and transformer works',
-    'Solar PV, solar street lighting & SCADA controls',
-    'Fire hydrant/sprinkler & extinguisher systems',
-    'CCTV, industrial welding machines & heaters'
+],'MEP, Solar & Kirloskar Power (Keshari)',[
+    'Kirloskar DG sets only (15 to 3000 kVA)',
+    'Old DG sell / buyback to higher Kirloskar kVA',
+    'LED solar street lights, rooftop & ground solar PV',
+    '11 kV / HT-LT electrical, transformers & SCADA',
+    'Fire hydrant systems & Water/ABC/Foam/CO2 units',
+    'CCTV, industrial/marine heaters & welding'
 ])
 
 pdf.subhead('Leadership / Key Contact')
@@ -413,15 +413,15 @@ catalog=[
     ('equip-roller.jpg','L&T 752 Road Roller','Compaction & subgrade (India photo)'),
     ('equip-concrete-pump.jpg','Schwing Stetter Boom Placer','Concrete placement (India photo)'),
     ('equip-tractor-trailer.jpg','Ashok Leyland Tractor-Trailer','Qty: 5 | Heavy fleet transport (India photo)'),
-    ('equip-tipper2.jpg','Tata Motors Tipper Truck','Materials & aggregate haulage (India photo)'),
-    ('dg-bangaon-real.jpg','Mid-Range Silent DG Set (125 kVA)','Hospital/industrial backup (India photo)'),
-    ('dg-industrial-250kva.jpg','Industrial Acoustic DG Set (250 kVA)','AMF panel power backup (India site visual)'),
-    ('dg-highcap-500kva.jpg','High-Capacity 500 kVA DG + Transformer','Industrial substation power (India site visual)'),
+    ('dg-kirloskar-250kva.jpg','Kirloskar CPCB IV+ DG (82.5-250 kVA)','Kirloskar Green backup (Odisha site visual)'),
+    ('dg-kirloskar-625kva.jpg','Kirloskar Heavy DG (320-750 kVA)','Continuous plant backup (India site visual)'),
+    ('dg-kirloskar-3000kva.jpg','Kirloskar Optiprime (1010-3000 kVA)','High-kVA synchronized plant (India site visual)'),
+    ('solar-street-light.jpg','LED Solar Street Lighting','Highways & campus roads (India site visual)'),
+    ('solar-rooftop-india.jpg','Rooftop Solar PV Systems','Commercial & residential (India photo)'),
+    ('solar-plant-india.jpg','Ground-Mounted Solar Plant','Utility & industrial solar EPC (India photo)'),
     ('substation-india-real.jpg','11 kV / 33 kV Substation Yard','HT/LT electrical setup (India photo)'),
     ('fire-hydrant-india.jpg','Fire Hydrant & Pump Setup','Fixed fire protection (India photo)'),
-    ('kolkata-rcc-tower.jpg','Multi-Storey RCC Frame','Commercial & residential civil (India photo)'),
     ('piling-dmc-india.jpg','DMC Tripod Piling Setup','Difficult ground foundation (India photo)'),
-    ('piling-rebar-yard.jpg','TMT Rebar & Pile Cage Yard','Structural reinforcement (India site visual)'),
 ]
 cur_y=pdf.get_y(); col=0; cw=60; ch=30; gapx=5; row_h=43
 for idx,(img,title,sub) in enumerate(catalog):
@@ -471,23 +471,23 @@ pdf.body('Client credentials span IOCL Paradip, L&T Construction, IFFCO, Adani W
 
 # PAGE 6
 pdf.add_page()
-pdf.section('06','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
+pdf.section('06','PROJECT EXPERIENCE, SOLAR & KIRLOSKAR DG','Selected work areas, solar systems and Keshari Solutions Kirloskar DG offer.')
 pdf.subhead('Selected / Representative Work Areas')
 pdf.bullets([
     'Industrial and infrastructure support works around Paradeep/IOCL-area and Odisha project corridors.',
     'Piling/foundation works for structures requiring deep foundation and difficult soil handling.',
     'RCC building, R&R colony, core-house, road, drain and external development works.',
-    'DG (CPCB IV+ / Optiprime), solar, 11 kV substation, fire hydrant and SCADA/CCTV support.',
+    'Kirloskar CPCB IV+ / Optiprime DG sets (15-3000 kVA), solar PV, LED solar street lighting & 11 kV substation work.',
     'Equipment deployment and transport for excavation, lifting, sheet piling and material movement.',
 ])
-pdf.subhead('Project & MEP Visuals')
+pdf.subhead('Solar, Kirloskar DG & Project Visuals')
 imgs=[
-    ('equip-concrete-pump.jpg','Boom placer concrete placement (India)'),
-    ('road-paver-works.jpg','Road laying & compaction (India)'),
-    ('dg-bangaon-real.jpg','Installed silent DG set (India)'),
-    ('equip-dg-real.jpg','Kirloskar Green DG set (India)'),
+    ('solar-street-light.jpg','LED solar street lighting (India)'),
+    ('solar-plant-india.jpg','Ground-mounted solar plant (India)'),
+    ('equip-dg-real.jpg','Kirloskar Green DG 15-62.5 kVA (India)'),
+    ('dg-kirloskar-250kva.jpg','Kirloskar DG 82.5-250 kVA (India)'),
+    ('dg-kirloskar-3000kva.jpg','Kirloskar Optiprime 1010-3000 kVA'),
     ('substation-india-real.jpg','33 kV / 11 kV switchyard (India)'),
-    ('fire-hydrant-india.jpg','Industrial fire hydrant setup (India)'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
@@ -496,9 +496,9 @@ for idx,(img,cap) in enumerate(imgs):
     pdf.image_fit(img,x,yy,w,h,cap)
 pdf.set_y(y+2*(h+8)+2)
 
-pdf.box('DG Set Supply / Old DG Buy-Back / Upgrade (Keshari Solutions)',[
-    'Supply, installation, commissioning and service support for Kirloskar CPCB IV+ / Optiprime DG sets (45 kVA to 500+ kVA).',
-    'Sell old DG and upgrade to a more powerful new/refurbished DG after inspection and load assessment.',
+pdf.box('Kirloskar DG Supply (15-3000 kVA) / Old DG Buy-Back / Upgrade',[
+    'Exclusive supply, installation, commissioning and service support for Kirloskar Green CPCB IV+ & Optiprime DG sets (15 kVA to 3000 kVA).',
+    'Sell your old DG and upgrade to a higher-capacity Kirloskar DG set after physical inspection and site load assessment.',
     'Support includes site load check, recommendation, transport/installation coordination, AMF/synchronization as required, and after-sales service.',
     'Buyback value, warranty, GST, transport, installation scope and payment schedule are confirmed only in the final written quotation/work order.'
 ], fill=(250,248,242), border=GOLD)

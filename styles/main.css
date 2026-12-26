@@ -944,7 +944,7 @@ tr:hover td { background: #f8fafc; }
 .dg3d-dot.active { width: 28px; border-radius: 999px; background: var(--gold); }
 .dg3d-hint { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 14px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .dg3d-hint .pill { background: #fff; }
-.dg-page-hero { background: linear-gradient(120deg, rgba(10, 25, 52, 0.90), rgba(18, 43, 82, 0.68)), url('../assets/images/webp/dg-highcap-500kva-large.webp') center/cover no-repeat; }
+.dg-page-hero { background: linear-gradient(120deg, rgba(10, 25, 52, 0.90), rgba(18, 43, 82, 0.68)), url('../assets/images/webp/dg-kirloskar-3000kva-large.webp') center/cover no-repeat; }
 .dg-compare { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
 .dg-compare-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .dg-compare-card.featured { border-color: #eab308; box-shadow: 0 14px 34px rgba(180, 130, 10, 0.14); }
