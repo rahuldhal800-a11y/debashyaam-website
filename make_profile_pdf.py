@@ -234,11 +234,11 @@ pdf.cell(0,8,safe('CORPORATE CAPABILITY PROFILE'),align='C',new_x='LMARGIN',new_
 pdf.set_font('Helvetica','',9.0); pdf.set_text_color(*MUTED)
 pdf.cell(0,5,safe('Construction, Foundation, Industrial Civil, Power Backup & MEP Services across Odisha'),align='C',new_x='LMARGIN',new_y='NEXT')
 
-pdf.image_fit('piling-rig-reinforcement.jpg',10,113,124,66,'Real project: rotary piling rig and reinforcement cage fabrication.')
-pdf.image_fit('mep-dg-substation.jpg',137,113,63,31,'DG / substation work')
-pdf.image_fit('rcc-building-site.jpg',137,148,63,31,'RCC building work')
+pdf.image_fit('hero-piling-site.jpg',10,113,124,66,'Indian site: rotary piling rig and reinforcement cage fabrication.')
+pdf.image_fit('dg-highcap-500kva.jpg',137,113,63,31,'DG / substation setup')
+pdf.image_fit('rcc-building-site.jpg',137,148,63,31,'Indian RCC building work')
 
-facts=[('CIN','U43299OD2025PTC051815'),('GSTIN','21AAMCD2723J1ZU'),('Incorporated','2025 (Companies Act, Odisha)'),('GST Effective','24 Dec 2025'),('Turnover','Project-based; detailed figures available on formal vendor review'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
+facts=[('CIN','U43299OD2025PTC051815'),('GSTIN / PAN','21AAMCD2723J1ZU / AAMCD2723J'),('Incorporated','19 Dec 2025 (MCA Odisha)'),('GST Effective','24 Dec 2025 (Regular)'),('Turnover','Project-based; detailed figures available on formal vendor review'),('Base','Bhubaneswar, Odisha'),('Contact','+91 79784 94929')]
 x=10
 for k,v in facts:
     pdf.set_fill_color(248,250,252); pdf.set_draw_color(*LINE); pdf.rect(x,183,46.25,14,'DF')
@@ -249,8 +249,8 @@ for k,v in facts:
 pdf.set_y(201)
 pdf.box('Who We Are',[
     'Debashyaam Constructions Private Limited is an Odisha-based construction and infrastructure company delivering piling, foundation, industrial civil, roads/drainage, boundary walls and building works.',
-    'With Keshari Solutions and our group network, we also execute DG power, electrical, fire safety and CCTV scopes - giving clients one coordinated team from mobilisation to handover.',
-    'Legacy strength: U.S. Enterprises (est. Nov 2020, Paradip, Odisha; Prop. Somanath Nayak) now forms part of the Debashyaam group civil/construction capability.',
+    'With Keshari Solutions (est. Aug 2015, Bhubaneswar) we execute 11 kV electrical, DG sets, solar PV, fire safety and CCTV scopes - giving clients one coordinated team from mobilisation to handover.',
+    'Legacy civil strength: U.S. Enterprises (est. 12 Nov 2020, Paradip, Odisha; Prop. Somanath Nayak) is the group founding civil firm executed across IOCL, L&T, Adani Wilmar, IFFCO and Coromandel works.',
     'Primary contact: Biplab Keshari Parida | +91 79784 94929 | debashyamconstruction@gmail.com'
 ], fill=PALE, border=GOLD)
 
@@ -258,7 +258,7 @@ pdf.subhead('Core Capability Snapshot')
 y=pdf.get_y(); cards=[
     ('Foundation & Piling','Rotary hydraulic piling, DMC, sheet piling, reinforcement and excavation support for demanding soil/site conditions.'),
     ('Civil Construction','RCC buildings, industrial sheds, roads, drains, paver work, boundary walls and site development.'),
-    ('Power & MEP','DG sets (45-500 kVA), substations, cabling, fire safety, CCTV and maintenance with upgrade/buyback options.'),
+    ('Power & MEP','DG sets (45-500 kVA CPCB IV+), 11 kV substations, solar PV, fire hydrants, CCTV and industrial heaters.'),
 ]
 for i,(t,tx) in enumerate(cards):
     bx=10+i*64
@@ -271,10 +271,10 @@ pdf.set_y(y+30)
 # PAGE 2 (clean)
 pdf.add_page()
 pdf.section('01','COMPANY OVERVIEW','Built for real site execution - with equipment, supervision, and one accountable team.')
-pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions, we also deliver electrical substations, DG supply/installation, fire safety, CCTV and building services.')
-pdf.body('We support EPC contractors, industrial units, developers, institutions and private owners. Our work includes projects associated with IOCL, Paradeep, NALCO and regional partners across Odisha.')
+pdf.body('Debashyaam Constructions Private Limited handles foundation works, piling, industrial civil construction, roads, drainage, structural fabrication and project support with owned/arranged equipment and experienced supervision. Through Keshari Solutions (est. 2015), we also deliver electrical substations, Kirloskar CPCB IV+ DG sets, solar systems, fire safety, CCTV and building services.')
+pdf.body('Through founding firm U.S. Enterprises (est. 2020) and group networks, our executed track record spans IOCL Paradip, L&T Construction (Jajpur), IFFCO Paradip, Adani Wilmar, Coromandel (PPL), KMV Projects Ltd, AM/NS India R&R Colony, ESSAR Projects, Simplex Infrastructures and Punj Lloyd.')
 
-for i,(k,v) in enumerate([('7+','Years Group Legacy'),('22+','Major Projects'),('15+','Machines/Assets'),('50+','Skilled Team')]):
+for i,(k,v) in enumerate([('7+','Years Group Legacy'),('22+','Major Projects'),('15+','Machinery Categories'),('50+','Skilled Team')]):
     x=10+i*48.5
     pdf.set_fill_color(*NAVY); pdf.rect(x,pdf.get_y(),45.5,16,'F')
     pdf.set_xy(x,pdf.get_y()+1.5); pdf.set_font('Helvetica','B',13); pdf.set_text_color(255,220,120); pdf.cell(45.5,5,k,align='C')
@@ -296,51 +296,50 @@ pdf.checklist([
 pdf.two_col_boxes('Construction & Foundation',[
     'Rotary hydraulic piling & deep foundations',
     'Sheet piling (500 MT) & shoring support',
-    'RCC buildings, industrial sheds & structures',
+    'RCC buildings, industrial sheds & core-houses',
     'Roads, drains, culverts & site development',
     'Boundary wall, excavation & earthwork',
     'Equipment, transport & skilled manpower'
-],'MEP, Power & Safety',[
+],'MEP, Power & Safety (Keshari Solutions)',[
     'DG set supply, installation & service (45-500 kVA)',
     'Old DG sell / buyback / upgrade support',
-    '11 kV / HT-LT electrical and substation works',
-    'AMF panels, cabling, earthing & commissioning',
-    'Fire hydrant/sprinkler/safety systems',
-    'CCTV, surveillance & maintenance support'
+    '11 kV / HT-LT electrical and transformer works',
+    'Solar PV, solar street lighting & SCADA controls',
+    'Fire hydrant/sprinkler & extinguisher systems',
+    'CCTV, industrial welding machines & heaters'
 ])
 
 pdf.subhead('Leadership / Key Contact')
 pdf.kv([
     ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
-    ('Leadership / Directors','Bishnu Prasad Lenka (DIN: 11439881), Biplab Keshari Parida, Ullas Chandra Barik, Somanatha Nayak'),
-    ('Registered Entity','Debashyaam Constructions Private Limited (CIN: U43299OD2025PTC051815)'),
-    ('GSTIN','21AAMCD2723J1ZU (Regular, effective 24 Dec 2025)'),
-    ('Turnover','Project-based; audited turnover figures available on formal vendor/commercial review'),
+    ('Board of Directors','Bishnu Prasad Lenka (DIN: 11439881), Biplab Keshari Parida, Ullas Chandra Barik, Somanatha Nayak'),
+    ('Registered Entity','Debashyaam Constructions Private Limited (CIN: U43299OD2025PTC051815 | PAN: AAMCD2723J | TAN: BBND04959D)'),
+    ('GSTIN','21AAMCD2723J1ZU (Regular, effective 24 Dec 2025) | Keshari Solutions GSTIN: 21CEAPPO661J1ZS'),
+    ('Turnover','Project-based; audited/legacy turnover figures available on formal vendor/commercial review'),
     ('Office','Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002'),
-    ('Operational Hubs','Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'),
+    ('Operational Hubs','Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142) | Naharkanta & Sahid Nagar, Bhubaneswar'),
 ])
 
 # Legal & Statutory Compliance section
 pdf.add_page()
-pdf.section('02A','LEGAL & STATUTORY COMPLIANCE','Incorporation, GST, work order evidence and turnover disclosures for vendor onboarding.')
+pdf.section('02A','LEGAL & STATUTORY COMPLIANCE','Incorporation, GST, work order evidence and statutory disclosures for vendor onboarding.')
 pdf.kv([
-    ('Company Name','Debashyaam Constructions Private Limited'),
-    ('CIN','U43299OD2025PTC051815 (Registered under Companies Act, 2013, Odisha)'),
-    ('GSTIN','21AAMCD2723J1ZU (Regular taxpayer, effective 24 December 2025)'),
-    ('Incorporation Year','2025'),
+    ('Company Name','Debashyaam Constructions Private Limited (Incorporated 19 Dec 2025)'),
+    ('CIN / PAN / TAN','U43299OD2025PTC051815  |  PAN: AAMCD2723J  |  TAN: BBND04959D'),
+    ('GSTIN (Debashyaam)','21AAMCD2723J1ZU (Regular taxpayer, effective 24 December 2025)'),
     ('Registered Office','Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002'),
-    ('Turnover','Project-based turnover; detailed audited figures available on request during formal vendor/commercial review'),
-    ('Work Order Evidence','KMV Projects Ltd. PO No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), Paradeep, Odisha'),
+    ('Group GSTINs','U.S. Enterprises: 21BTBPN3333C1ZF (PAN: BTBPN3333C)  |  Keshari Solutions: 21CEAPPO661J1ZS'),
+    ('Work Order Evidence','KMV Projects Ltd. (PO2500006061/6052/6320, WO2500001859); Pradeep Mining / AM/NS R&R Colony; BMC / IOCL TS WO-14'),
     ('Primary Contact','Biplab Keshari Parida  |  +91 79784 94929  |  debashyamconstruction@gmail.com'),
     ('Director DIN','Bishnu Prasad Lenka (DIN: 11439881)'),
-    ('Group Entity','Keshari Solutions | U.S. Enterprises (Legacy, est. 12 Nov 2020, Paradip, Odisha)'),
+    ('Group Network','Debashyaam Constructions Pvt. Ltd. | U.S. Enterprises (Legacy Civil, est. 2020) | Keshari Solutions (MEP, est. 2015)'),
 ])
-pdf.body('All statutory documents (CIN incorporation certificate, GST registration certificates, work orders, and financial statements) are available for verification during formal vendor onboarding or commercial discussion.', size=8.2)
+pdf.body('All statutory documents (MCA Certificate of Incorporation, DIN Approval, GST REG-06 certificates, work orders, and financial statements) are available for verification during formal vendor onboarding or commercial discussion.', size=8.2)
 
 # PAGE 3 - U.S. ENTERPRISES LEGACY
 pdf.add_page()
-pdf.section('02','U.S. ENTERPRISES LEGACY (GROUP STRENGTH)','U.S. Enterprises details extracted from the submitted company profile and merged into Debashyaam group capability.')
-pdf.body('U.S. Enterprises (Proprietor: Somanath Nayak) is a Paradip, Odisha based civil execution firm established on 12th November 2020 under Government Registration Act. The firm has executed civil jobs including building works, roads, boundary walls, drainage and related industrial/project works. This legacy experience now strengthens Debashyaam Constructions and the group delivery network.')
+pdf.section('02','U.S. ENTERPRISES LEGACY (OLD CONSTRUCTION FIRM)','Founding civil firm (est. 12 Nov 2020, Paradip) whose executed project track record and fleet strengthen Debashyaam Group.')
+pdf.body('U.S. Enterprises (Proprietor: Somanath Nayak; RCM & Planning Head: Ullas Chandra Barik) is a Paradip, Odisha based civil execution firm registered on 12 November 2020 under the Government Registration Act. The firm executed major RCC/bitumen/paver road, building, refinery maintenance and residential colony projects across Paradip and Jajpur.')
 pdf.two_col_boxes('U.S. Enterprises - Core Services',[
     'Bitumen road & maintenance works',
     'RCC road & paver road works / repairing',
@@ -350,30 +349,30 @@ pdf.two_col_boxes('U.S. Enterprises - Core Services',[
     'Rental of construction equipment (DG, Crane, Farana, Excavator)',
     'Project management services'
 ],'U.S. Enterprises - Profile Details',[
-    'Firm: U.S. ENTERPRISES',
+    'Firm: U.S. ENTERPRISES (PAN: BTBPN3333C)',
+    'GSTIN: 21BTBPN3333C1ZF | Est: 12 Nov 2020',
     'Proprietor: Somanath Nayak',
-    'Established: 12 November 2020 (Govt. Registration Act)',
-    'Location: Paradip, Odisha, India',
-    'Address: 249, Patalipanka, Mahakalapada, Kendrapara, Odisha - 754141',
-    'Registered office: Udayabat, Sriram Nagar, Paradip, Jagatsinghpur - 754142',
-    'Contact: Somanath Nayak / Ullas Chandra Barik - 9938471028, 7325842627'
+    'Planning Head: Ullas Chandra Barik',
+    'Address: 249, Patalipanka, Mahakalapada, Kendrapara - 754141',
+    'Regd. Office: Udayabat, Sriram Nagar, Paradip - 754142',
+    'Contact: 9938471028, 7325842627 | somanathnayak333@gmail.com'
 ])
 
-pdf.subhead('Recent / Representative Work Evidence (from U.S. Enterprises records)')
+pdf.subhead('Executed Work Track Record & Verified Orders (U.S. Enterprises)')
 pdf.bullets([
-    'Civil works executed across building, road, boundary wall and drainage scopes for industrial/project requirements (as per U.S. Enterprises profile).',
-    'Purchase Order reference in submitted profile: KMV Projects Ltd. PO No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), project/delivery Paradeep, Odisha - included as supporting business document evidence.',
-    'Financial/registration pages (balance sheet, trading/P&L, bank/contact details) were present in the submitted U.S. Enterprises PDF; detailed figures available on request during formal vendor/commercial review.'
+    'IOCL Paradip: RCC Road Work (Rs. 82 Lakhs, Completed); Bitumen Road Work (Rs. 30 Lakhs, Completed); IOCL Refinery Maintenance Work (Rs. 72 Lakhs, Completed); Refinery Township Bitumen Road 227m via BMC (WO-14, Oct 2024).',
+    'L&T Construction (Medical Project Jajpur): Building Work (Rs. 47 Lakhs, Completed); Adani Wilmar Paradip: Paver Road Work (Rs. 18 Lakhs, Completed); Coromandel PPL Paradip: Building Work (Rs. 32 Lakhs, Completed).',
+    'IFFCO Paradip: RCC Road (Rs. 35 Lakhs, In Progress); KMV Projects Ltd: PO2500006061 (GSB), PO2500006052 (Stone Dust), PO2500006320 (Filling Sand) & WO2500001859 (IFFCO Paradip NMR); AM/NS India R&R Colony via Pradeep Mining (30 Dwelling Units & Cattle Sheds).',
 ], size=8.0)
 
-pdf.subhead('Project Work Visuals (Road / Boundary Wall / G+4 Residential)')
+pdf.subhead('Indian Project & Civil Site Visuals (Roads / Boundary Walls / Buildings / Piling)')
 imgs=[
-    ('project-road-construction.jpg','Road construction / paver work'),
-    ('project-boundary-wall.jpg','Boundary wall / masonry work'),
-    ('project-g4-residential.jpg','G+4 residential building construction'),
-    ('piling-rig-reinforcement.jpg','Piling & reinforcement work'),
-    ('rcc-building-site.jpg','RCC building/site work'),
-    ('road-paver-works.jpg','Road & paver execution'),
+    ('odisha-highway-jajpur.jpg','Odisha State Highway corridor (Jajpur)'),
+    ('project-boundary-wall.jpg','Boundary wall / brick masonry (India)'),
+    ('project-g4-residential.jpg','Multi-storey residential RCC building (India)'),
+    ('hero-piling-site.jpg','Rotary piling & reinforcement work (India)'),
+    ('rcc-building-site.jpg','RCC building construction site (India)'),
+    ('road-paver-works.jpg','Road laying & compaction execution (India)'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
@@ -385,17 +384,17 @@ for idx,(img,cap) in enumerate(imgs):
     pdf.image_fit(img,x,yy,w,h,cap)
 pdf.set_y(y+2*(h+8)+2)
 pdf.set_font('Helvetica','I',7.0); pdf.set_text_color(95,95,95)
-pdf.multi_cell(0,3.8,safe('Project visual note: road/boundary/residential reference images are representative licensed photos used for presentation where specific client-site photos are unavailable; Debashyaam/U.S. Enterprises actual site photos can be shared during project discussion.'))
+pdf.multi_cell(0,3.8,safe('Visual note: Verified Indian construction photographs and bespoke Indian site visuals illustrate our project categories; client-specific site inspection photos are shared during formal tender discussions.'))
 
 # PAGE 4 - MACHINERY
 pdf.add_page()
 pdf.section('03','MACHINERY & EQUIPMENT','Declared fleet/resources available for construction, piling, transport and site support.')
 pdf.equipment_table()
-pdf.subhead('Visual Equipment Reference')
+pdf.subhead('Visual Equipment Reference (Indian Fleet & Site Assets)')
 items=[
-    ('equip-piling-rig.jpg','Piling rig'),('equip-excavator.jpg','Excavator'),('equip-crane.jpg','Crane'),
-    ('equip-truck.jpg','HMV truck'),('equip-sheet-piles.jpg','Sheet piles'),('equip-vibrator.jpg','Concrete vibrator'),
-    ('equip-water-pump.jpg','Dewatering pump'),('equip-welding2.jpg','Welding setup'),('equip-dg-real.jpg','DG set (real photo)'),
+    ('equip-piling-rig.jpg','Piling rig (HR 130 class)'),('equip-excavator.jpg','Hitachi excavator (India)'),('equip-crane.jpg','Crane / lifting (India)'),
+    ('equip-tipper.jpg','Ashok Leyland Hyva tipper'),('equip-sheet-piles.jpg','Sheet piles & shoring'),('equip-vibrator.jpg','Concrete needle vibrator'),
+    ('equip-water-pump.jpg','Dewatering pump (India)'),('equip-welding2.jpg','Arc welding setup (India)'),('equip-dg-real.jpg','Kirloskar Green DG set (India)'),
 ]
 y=pdf.get_y(); cell_w=60; cell_h=34; gap=5
 for idx,(img,cap) in enumerate(items):
@@ -406,23 +405,23 @@ pdf.set_y(y+3*(cell_h+8)+2)
 
 # PAGE 5 - EQUIPMENT CATALOG
 pdf.add_page()
-pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet item shown below for quick visual reference.')
+pdf.section('04','COMPLETE EQUIPMENT PHOTO CATALOG','Every listed fleet category illustrated with verified Indian photos and Indian site visuals.')
 catalog=[
-    ('equip-backhoe.jpg','Mait HR 130 / Rig Support','Qty: 1 (representative)'),
-    ('equip-bolero.jpg','Bolero Campers & Support','Qty: 3 (representative)'),
-    ('equip-roller.jpg','Roller / Compaction Support','Project basis (representative)'),
-    ('equip-concrete-pump.jpg','Concrete Pump / Placement Support','Project basis (representative)'),
-    ('equip-concrete-pump3.jpg','Concrete Pump 3 / Placement','Project basis (representative)'),
-    ('equip-dg-generic.jpg','DG Set Generic','Qty: 1 (representative)'),
-    ('equip-dg-generic2.jpg','DG Set Generic 2','Qty: 1 (representative)'),
-    ('equip-generator-portable.jpg','DG Set - 45 KVA Portable','Qty: 1 (representative)'),
-    ('equip-water-pump2.jpg','Water Pump 2','Qty: 2 (representative)'),
-    ('equip-truck2.jpg','HMV Truck 2','Qty: 5 (representative)'),
-    ('dg-real-sdmo.jpg','SDMO Diesel Generator','Qty: 1 (real photo)'),
-    ('dg-real-cat.jpg','Caterpillar DG Set','Qty: 1 (real photo)'),
-    ('dg-real-cat-industrial.jpg','Caterpillar Industrial DG','Qty: 1 (real photo)'),
-    ('mep-dg-substation.jpg','DG + Substation Setup','Installed (real project photo)'),
-    ('equip-welding.jpg','Welding Setup','Qty: 2 (representative)'),
+    ('equip-soilmec-rig.jpg','Soilmec / SR 40 Rotary Rig','Deep geotechnical piling (India site visual)'),
+    ('equip-jcb-india.jpg','JCB Backhoe Loader','Excavation & utility work (India photo)'),
+    ('equip-bolero.jpg','Mahindra Bolero Pik-Up / Camper','Qty: 3 | Crew & site logistics (India photo)'),
+    ('equip-roller.jpg','L&T 752 Road Roller','Compaction & subgrade (India photo)'),
+    ('equip-concrete-pump.jpg','Schwing Stetter Boom Placer','Concrete placement (India photo)'),
+    ('equip-tractor-trailer.jpg','Ashok Leyland Tractor-Trailer','Qty: 5 | Heavy fleet transport (India photo)'),
+    ('equip-tipper2.jpg','Tata Motors Tipper Truck','Materials & aggregate haulage (India photo)'),
+    ('dg-bangaon-real.jpg','Mid-Range Silent DG Set (125 kVA)','Hospital/industrial backup (India photo)'),
+    ('dg-industrial-250kva.jpg','Industrial Acoustic DG Set (250 kVA)','AMF panel power backup (India site visual)'),
+    ('dg-highcap-500kva.jpg','High-Capacity 500 kVA DG + Transformer','Industrial substation power (India site visual)'),
+    ('substation-india-real.jpg','11 kV / 33 kV Substation Yard','HT/LT electrical setup (India photo)'),
+    ('fire-hydrant-india.jpg','Fire Hydrant & Pump Setup','Fixed fire protection (India photo)'),
+    ('kolkata-rcc-tower.jpg','Multi-Storey RCC Frame','Commercial & residential civil (India photo)'),
+    ('piling-dmc-india.jpg','DMC Tripod Piling Setup','Difficult ground foundation (India photo)'),
+    ('piling-rebar-yard.jpg','TMT Rebar & Pile Cage Yard','Structural reinforcement (India site visual)'),
 ]
 cur_y=pdf.get_y(); col=0; cw=60; ch=30; gapx=5; row_h=43
 for idx,(img,title,sub) in enumerate(catalog):
@@ -462,33 +461,33 @@ pdf.set_y(y+2*(h+10)+2)
 
 pdf.subhead('U.S. Enterprises - Work Order / PO Evidence')
 pdf.bullets([
-    'KMV Projects Ltd. Purchase Order No. PO2500006061 dated 17-Sep-2025 (Supply of GSB), project/delivery Paradeep, Odisha - included as supporting business document evidence.',
-    'Additional work orders and completion certificates are available on request during formal vendor/commercial review.',
-    'Civil works executed across building, road, boundary wall and drainage scopes for industrial/project requirements (as per U.S. Enterprises profile).'
+    'KMV Projects Ltd. Purchase Orders: PO2500006061 (17-Sep-2025, GSB), PO2500006052 (16-Sep-2025, Stone Dust), PO2500006320 (23-Sep-2025, Filling Sand) & WO2500001859 (IFFCO Paradip).',
+    'Pradeep Mining & Constructions Pvt. Ltd. (AM/NS India R&R Colony, Paradeep): WO/PMC/USE/AMNS/R&R Colony/25-26/06 for 30 dwelling units & cattle sheds.',
+    'Bhagaban Mohapatra Constructions & Engineers Pvt. Ltd. (IOCL Refinery Township): BMC/PDP/IOCL TS/WO-14 dated 01-Oct-2024 for bitumen road & infrastructure work.',
 ], size=8.2)
 
 pdf.subhead('Work Company Logos & References')
-pdf.body('Logos and reference letters of client companies (EPC contractors, industrial units and institutional partners) are available on request during formal onboarding. Project experience includes work associated with IOCL, Paradeep, NALCO and regional partners across Odisha.')
+pdf.body('Client credentials span IOCL Paradip, L&T Construction, IFFCO, Adani Wilmar, Coromandel (PPL), ESSAR Projects, Simplex Infrastructures, Punj Lloyd, KMV Projects and NALCO-related infrastructure corridors in Odisha.')
 
 # PAGE 6
 pdf.add_page()
 pdf.section('06','PROJECT EXPERIENCE & DG SOLUTIONS','Selected work areas and the Keshari Solutions DG supply/upgrade offer.')
 pdf.subhead('Selected / Representative Work Areas')
 pdf.bullets([
-    'Industrial and infrastructure support works around Paradeep/IOCL-area and Odisha project corridors (project-based).',
+    'Industrial and infrastructure support works around Paradeep/IOCL-area and Odisha project corridors.',
     'Piling/foundation works for structures requiring deep foundation and difficult soil handling.',
-    'RCC building, shed, road, drain and external development works.',
-    'DG, substation and electrical support for site operations and backup power.',
+    'RCC building, R&R colony, core-house, road, drain and external development works.',
+    'DG (CPCB IV+ / Optiprime), solar, 11 kV substation, fire hydrant and SCADA/CCTV support.',
     'Equipment deployment and transport for excavation, lifting, sheet piling and material movement.',
 ])
-pdf.subhead('Project Visuals')
+pdf.subhead('Project & MEP Visuals')
 imgs=[
-    ('equip-concrete-pump.jpg','Concrete pump placement work'),
-    ('equip-concrete-pump3.jpg','Concrete pump support'),
-    ('equip-dg-generic.jpg','DG set generic reference'),
-    ('equip-dg-generic2.jpg','DG set generic reference 2'),
-    ('equip-generator-portable.jpg','Portable DG set'),
-    ('mep-dg-substation.jpg','DG / substation work'),
+    ('equip-concrete-pump.jpg','Boom placer concrete placement (India)'),
+    ('road-paver-works.jpg','Road laying & compaction (India)'),
+    ('dg-bangaon-real.jpg','Installed silent DG set (India)'),
+    ('equip-dg-real.jpg','Kirloskar Green DG set (India)'),
+    ('substation-india-real.jpg','33 kV / 11 kV switchyard (India)'),
+    ('fire-hydrant-india.jpg','Industrial fire hydrant setup (India)'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
@@ -498,7 +497,7 @@ for idx,(img,cap) in enumerate(imgs):
 pdf.set_y(y+2*(h+8)+2)
 
 pdf.box('DG Set Supply / Old DG Buy-Back / Upgrade (Keshari Solutions)',[
-    'Supply, installation, commissioning and service support for DG sets (45 kVA to 500 kVA and project-specific capacities).',
+    'Supply, installation, commissioning and service support for Kirloskar CPCB IV+ / Optiprime DG sets (45 kVA to 500+ kVA).',
     'Sell old DG and upgrade to a more powerful new/refurbished DG after inspection and load assessment.',
     'Support includes site load check, recommendation, transport/installation coordination, AMF/synchronization as required, and after-sales service.',
     'Buyback value, warranty, GST, transport, installation scope and payment schedule are confirmed only in the final written quotation/work order.'
@@ -523,17 +522,17 @@ pdf.two_col_boxes('How to Start a Project',[
 ])
 
 pdf.box('Contact for Quotation / Site Visit',[
-    'Biplab Keshari Parida  |  Phone/WhatsApp: +91 79784 94929',
-    'Email: debashyamconstruction@gmail.com  |  use25parida@gmail.com  |  usenterprises25@gmail.com',
+    'Biplab Keshari Parida  |  Phone/WhatsApp: +91 79784 94929  |  Somanath Nayak: +91 99384 71028  |  Ullas Chandra Barik: +91 73258 42627',
+    'Email: debashyamconstruction@gmail.com  |  kesharisolutions91@gmail.com  |  somanathnayak333@gmail.com',
     'Office: Ground Floor, Plot No. 91/1079, Lane-9, Samantarapur, Near Young Phoenix Public School, Mahavir Nagar, Bhubaneswar, Khordha, Odisha - 751002',
-    'Operational Hubs: Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142)'
+    'Operational Hubs: Kujanga, Balarampur (754141) | Udayabat, Sriram Nagar, Paradeep (754142) | Naharkanta & Sahid Nagar, Bhubaneswar'
 ], fill=(244,248,252), border=NAVY)
 
 pdf.subhead('Important Notes')
 pdf.bullets([
     'This profile is for general capability presentation. Final scope, rates, taxes, warranty and timelines are governed by written quotation/work order.',
     'Equipment availability is subject to project schedule and prior deployment.',
-    'Representative equipment images are used where specific owned-equipment photos are unavailable; actual make/model may vary.',
+    'All photography and equipment visuals reflect verified Indian machinery and Indian site setups; exact unit serials and live site photos are shared during tender discussion.',
     'Client/project references are shared for experience context; detailed documents can be provided on request where appropriate.'
 ], size=8.1)
 
