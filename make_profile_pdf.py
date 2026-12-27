@@ -391,13 +391,13 @@ pdf.bullets([
     'IFFCO Paradip: RCC Road (Rs. 35 Lakhs, In Progress); KMV Projects Ltd: PO2500006061 (GSB), PO2500006052 (Stone Dust), PO2500006320 (Filling Sand) & WO2500001859 (IFFCO Paradip NMR); AM/NS India R&R Colony via Pradeep Mining (30 Dwelling Units & Cattle Sheds).',
 ], size=8.0)
 
-pdf.subhead('Indian Project & Civil Site Visuals (Roads / Boundary Walls / Buildings / Piling)')
+pdf.subhead('Indian Project & Civil Site Visuals (Roads / G+4 Buildings / Piling)')
 imgs=[
     ('odisha-highway-jajpur.jpg','Odisha State Highway corridor (Jajpur)'),
-    ('project-boundary-wall.jpg','Boundary wall / brick masonry (India)'),
-    ('project-g4-residential.jpg','Multi-storey residential RCC building (India)'),
-    ('hero-piling-site.jpg','Rotary piling & reinforcement work (India)'),
-    ('rcc-building-site.jpg','RCC building construction site (India)'),
+    ('g4-building-work.jpg','G+4 multi-storey RCC building work (India)'),
+    ('kolkata-rcc-tower.jpg','Large RCC commercial building & gate (India)'),
+    ('piling-rebar-yard.jpg','Foundation rebar cage yard (India)'),
+    ('rcc-building-site.jpg','RCC building & transit mixer site (India)'),
     ('road-paver-works.jpg','Road laying & compaction execution (India)'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
@@ -441,8 +441,8 @@ catalog=[
     ('equip-tractor-trailer.jpg','Ashok Leyland Tractor-Trailer','Qty: 5 | Heavy fleet transport (India photo)'),
     ('dg-kirloskar-250kva.jpg','Kirloskar CPCB IV+ DG (82.5-250 kVA)','Kirloskar Green backup (Odisha site visual)'),
     ('dg-kirloskar-625kva.jpg','Kirloskar Heavy DG (320-750 kVA)','Continuous plant backup (India site visual)'),
-    ('dg-kirloskar-3000kva.jpg','Kirloskar Optiprime (1010-3000 kVA)','High-kVA synchronized plant (India site visual)'),
-    ('solar-street-light.jpg','LED Solar Street Lighting','Highways & campus roads (India site visual)'),
+    ('dg-kirloskar-optiprime-catalog.jpg','Kirloskar Optiprime (1010-3000 kVA)','High-kVA synchronized plant (India site visual)'),
+    ('solar-street-light-catalog.jpg','LED Solar Street Lighting','Highways & campus roads (India site visual)'),
     ('solar-rooftop-india.jpg','Rooftop Solar PV Systems','Commercial & residential (India photo)'),
     ('solar-plant-india.jpg','Ground-Mounted Solar Plant','Utility & industrial solar EPC (India photo)'),
     ('substation-india-real.jpg','11 kV / 33 kV Substation Yard','HT/LT electrical setup (India photo)'),
@@ -472,18 +472,17 @@ pdf.set_y(cur_y+1)
 # PAGE 5B - GST & WORK ORDERS
 pdf.add_page()
 pdf.section('05','GST REGISTRATION & WORK ORDER EVIDENCE','Statutory registration documents and representative work order references.')
-pdf.subhead('GST Registration Certificates')
-imgs=[
-    ('gst-cert-1.jpg','GST Registration Certificate 1'),
-    ('gst-cert-2.jpg','GST Registration Certificate 2'),
-    ('gst-cert-3.jpg','GST Registration Certificate 3'),
+pdf.subhead('Official Statutory Registration Certificates')
+docs=[
+    ('doc-gst-reg06.jpg','Form GST REG-06 (GSTIN: 21AAMCD2723J1ZU)'),
+    ('doc-mca-incorp.jpg','MCA Certificate of Incorporation (CIN: U43299OD2025PTC051815)'),
 ]
-y=pdf.get_y(); w=60; h=44; gap=5
-for idx,(img,cap) in enumerate(imgs):
-    row=idx//2; col=idx%2
-    x=10+col*(w+gap); yy=y+row*(h+10)
-    pdf.image_fit(img,x,yy,w,h,cap)
-pdf.set_y(y+2*(h+10)+2)
+y=pdf.get_y(); w=68; h=92; gap=14
+for idx,(img,cap) in enumerate(docs):
+    x=28+idx*(w+gap)
+    pdf.set_draw_color(*LINE); pdf.rect(x-1,y-1,w+2,h+2,'D')
+    pdf.image_fit(img,x,y,w,h,cap)
+pdf.set_y(y+h+10)
 
 pdf.subhead('U.S. Enterprises - Work Order / PO Evidence')
 pdf.bullets([
@@ -508,12 +507,12 @@ pdf.bullets([
 ])
 pdf.subhead('Solar, Kirloskar DG & Project Visuals')
 imgs=[
-    ('solar-street-light.jpg','LED solar street lighting (India)'),
-    ('solar-plant-india.jpg','Ground-mounted solar plant (India)'),
-    ('equip-dg-real.jpg','Kirloskar Green DG 15-62.5 kVA (India)'),
-    ('dg-kirloskar-250kva.jpg','Kirloskar DG 82.5-250 kVA (India)'),
-    ('dg-kirloskar-3000kva.jpg','Kirloskar Optiprime 1010-3000 kVA'),
-    ('substation-india-real.jpg','33 kV / 11 kV switchyard (India)'),
+    ('solar-street-highway-dusk.jpg','LED solar street lighting corridor (India)'),
+    ('solar-industrial-shed-pv.jpg','Industrial rooftop solar PV plant (India)'),
+    ('dg-kirloskar-small-15kva.jpg','Kirloskar Green DG 15-62.5 kVA (India)'),
+    ('dg-kirloskar-mid-125kva.jpg','Kirloskar DG 82.5-250 kVA (India)'),
+    ('dg-kirloskar-twin-1500kva.jpg','Kirloskar Optiprime 1010-3000 kVA bay'),
+    ('substation-transformer-11kv.jpg','33 kV / 11 kV transformer yard (India)'),
 ]
 y=pdf.get_y(); w=60; h=36; gap=5
 for idx,(img,cap) in enumerate(imgs):
